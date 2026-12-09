@@ -267,8 +267,19 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 
 <!-- ========== 旅行 ========== -->
 <style>
-.tbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.tbar input{flex:1 1 220px;font:inherit;font-size:16px;border:3px solid var(--line);border-radius:16px;padding:10px 14px;background:var(--card);color:var(--ink);min-height:48px}
+.tools{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:20px;padding:10px;box-shadow:0 4px 0 var(--shadow)}
+.tseg,.tflt{display:flex;gap:4px;background:var(--bg);border-radius:14px;padding:4px}
+.tseg button,.tflt button{flex:1 0 auto;border:0;background:none;border-radius:10px;min-height:40px;padding:0 12px;font-weight:700;font-size:15px;white-space:nowrap}
+.tseg button[aria-pressed=true]{background:var(--coral);color:#fff}
+.tflt button[aria-pressed=true]{background:var(--sun);color:#22264a}
+.tools input{font:inherit;font-size:16px;border:2px solid var(--line);border-radius:14px;padding:8px 14px;background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+.tcats{display:flex;align-items:center;gap:8px;margin:12px 0 0}
+.tcats>span{flex:none;font-size:13px;font-weight:800;color:var(--soft)}
+#tjump{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+#tjump::-webkit-scrollbar{display:none}
+#tjump button{flex:none;border:0;background:none;color:var(--soft);font-weight:700;font-size:14px;padding:6px 10px;border-radius:999px;min-height:40px;white-space:nowrap}
+#tjump button:hover{background:var(--card);color:var(--ink)}
+@media(max-width:760px){.tools{grid-template-columns:minmax(0,1fr)}}
 .tsec{margin-top:22px}
 .tsec h3{display:flex;align-items:center;gap:8px;font-size:22px}
 .tsec h3 i{font-style:normal;font-size:28px}
@@ -277,18 +288,21 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .ph .s{font-size:19px;font-weight:800;line-height:1.3}
 .ph .r{font-size:13px;color:var(--soft);line-height:1.35}
 .ph .z{font-size:15px;font-weight:700}
-.ph .must{display:inline-block;background:var(--sun);color:#22264a;font-size:11px;border-radius:6px;padding:0 6px;margin-left:4px;vertical-align:2px}
+.ph .must{display:inline-block;background:var(--sun);color:#22264a;font-size:11px;font-weight:800;border-radius:6px;padding:0 6px}
+.ph .tags{display:flex;gap:4px;margin-top:4px}
 .fav{border:0;background:none;font-size:24px;min-height:44px;color:var(--line)}
 .fav[aria-pressed=true]{color:var(--sun)}
 .alert{background:var(--coral);color:#fff;border-radius:20px;padding:14px 18px;font-weight:700;margin-top:10px}
 .alert b{font-size:22px}
 </style>
 <section class="band view hide" id="v-travel" style="--c:var(--coral)">
-  <div class="head"><div><h2>💬 常用句子</h2><p>日常生活和旅行常用的句子，按類別排好，每句都標了程度。標有 <span style="background:var(--sun);color:#22264a;border-radius:6px;padding:0 6px;font-size:13px;font-weight:800">必學</span> 的句子最實用，先背熟它們。按 ☆ 收藏，旅行時打開「我的收藏」快速查看。</p></div>
-  <div class="seg" id="tgroup" style="--c:var(--coral)"><button data-g="all" aria-pressed="true">全部</button><button data-g="life" aria-pressed="false">🏠 日常生活</button><button data-g="trip" aria-pressed="false">✈️ 旅行</button></div></div>
-  <div class="tbar"><input id="tsearch" type="search" placeholder="搜尋：例如 埋單、車站、自我介紹…" aria-label="搜尋常用句子">
-  <div class="seg" style="--c:var(--sun)"><button id="mustBtn" aria-pressed="false">只看必學</button><button id="favBtn" aria-pressed="false">⭐ 我的收藏</button></div></div>
-  <div class="seg" id="tjump" style="--c:var(--coral)"></div>
+  <div class="head"><div><h2>💬 常用句子</h2><p>按類別整理的日常和旅行句子。先背標有 <span style="background:var(--sun);color:#22264a;border-radius:6px;padding:0 6px;font-size:13px;font-weight:800">必學</span> 的句子，按 ☆ 收藏常用的。</p></div></div>
+  <div class="tools">
+    <div class="tseg" id="tgroup" role="group" aria-label="組別"><button data-g="all" aria-pressed="true">全部</button><button data-g="life" aria-pressed="false">🏠 日常生活</button><button data-g="trip" aria-pressed="false">✈️ 旅行</button></div>
+    <input id="tsearch" type="search" placeholder="🔍 搜尋：埋單、車站、自我介紹…" aria-label="搜尋常用句子">
+    <div class="tflt"><button id="mustBtn" aria-pressed="false">必學</button><button id="favBtn" aria-pressed="false">⭐ 收藏</button></div>
+  </div>
+  <div class="tcats"><span>跳到</span><div id="tjump"></div></div>
   <div id="tlist"></div>
   <div class="alert">🚨 日本緊急電話：報警 <b>110</b>　救護車／消防 <b>119</b>。12 月 31 日至 1 月 3 日不少商店、餐廳休息或縮短營業時間，出發前記得查清楚。</div>
 </section>
@@ -493,7 +507,7 @@ function renderTravel(){const q=tq.trim().toLowerCase();let h='',count=0,jumps='
     const items=list.filter(p=>{if(!lvOk(p[4]))return false;if(tMust&&!p[5])return false;if(tFav&&!favs.has(p[0]))return false;if(!q)return true;return (p.slice(0,4).join(' ')+' '+title).toLowerCase().includes(q)});
     if(!items.length)return;count+=items.length;jumps+=`<button data-j="${n}">${icon} ${esc(title)}</button>`;
     if(tGroup==='all'&&g!==lastG){h+=`<h2 style="margin:30px 0 0;font-size:26px">${g==='life'?'🏠 日常生活':'✈️ 旅行'}</h2>`;lastG=g}
-    h+=`<section class="tsec" id="ts${n}" style="--c:${c}"><h3><i>${icon}</i>${esc(title)}</h3><div class="plist">${items.map(([s,rd,ro,z,L,m])=>`<div class="ph"><button class="say" data-say="${esc(rd||s)}" aria-label="播放">🔊</button><div><div class="s jp">${esc(s)}${m?'<span class="must">必學</span>':''}</div><div class="r jp">${rd?esc(rd)+'<br>':''}${esc(ro)}</div><div class="z">${esc(z)} ${badge(L)}</div></div><button class="fav" data-fav="${esc(s)}" aria-pressed="${favs.has(s)}" aria-label="收藏">${favs.has(s)?'★':'☆'}</button></div>`).join('')}</div></section>`});
+    h+=`<section class="tsec" id="ts${n}" style="--c:${c}"><h3><i>${icon}</i>${esc(title)}</h3><div class="plist">${items.map(([s,rd,ro,z,L,m])=>`<div class="ph"><button class="say" data-say="${esc(rd||s)}" aria-label="播放">🔊</button><div><div class="s jp">${esc(s)}</div><div class="r jp">${rd?esc(rd)+'<br>':''}${esc(ro)}</div><div class="z">${esc(z)}</div>${m||lv===0?`<div class="tags">${m?'<span class="must">必學</span>':''}${lv===0?badge(L):''}</div>`:''}</div><button class="fav" data-fav="${esc(s)}" aria-pressed="${favs.has(s)}" aria-label="收藏">${favs.has(s)?'★':'☆'}</button></div>`).join('')}</div></section>`});
   tjump.innerHTML=jumps;
   document.getElementById('tlist').innerHTML=count?h:`<div class="tip">${tFav?'這個程度還未收藏任何句子，按句子右邊的 ☆ 加入收藏吧！':'找不到相關句子，試試其他關鍵字或程度。'}</div>`}
 document.getElementById('tsearch').addEventListener('input',e=>{tq=e.target.value;renderTravel()});
