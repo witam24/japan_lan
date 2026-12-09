@@ -37,9 +37,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .topin{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px max(4vw,14px)}
 .logo{font-weight:800;font-size:20px;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .logo b{color:var(--coral)}
-.tabs{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none;padding:4px 2px}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;border:0;border-radius:999px;padding:8px 14px;min-height:44px;background:var(--card);font-weight:700;box-shadow:0 3px 0 var(--shadow);transition:transform .15s}
+.cur{flex:1;font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--c,var(--coral))}
+.menu{flex:none;border:0;border-radius:999px;padding:8px 16px;min-height:44px;background:var(--coral);color:#fff;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.menu[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+.tabs{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:4px max(4vw,14px) 14px}
+.tabs[hidden]{display:none}
+.tab{border:0;border-radius:16px;padding:10px 14px;min-height:48px;font-size:16px;text-align:left;background:var(--card);font-weight:700;box-shadow:0 3px 0 var(--shadow);transition:transform .15s}
 .tab:hover{transform:translateY(-2px)}
 .tab[aria-selected=true]{background:var(--c,var(--coral));color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .slow{flex:none;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;min-height:44px;font-weight:700;font-size:14px}
@@ -48,9 +51,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </style>
 <header class="top"><div class="topin">
   <div class="logo"><svg width="34" height="34" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 C44 6 54 34 54 42 C54 52 44 56 30 56 C16 56 6 52 6 42 C6 34 16 6 30 6Z" fill="#fff" stroke="#22264a" stroke-width="3"/><rect x="16" y="38" width="28" height="18" rx="3" fill="#22264a"/><circle cx="23" cy="30" r="3" fill="#22264a"/><circle cx="37" cy="30" r="3" fill="#22264a"/><circle cx="18" cy="35" r="3" fill="#ff8fc7"/><circle cx="42" cy="35" r="3" fill="#ff8fc7"/></svg><span>日語<b>小樂園</b></span></div>
-  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <span class="cur" id="curPage"></span>
   <button class="slow" id="slow" aria-pressed="false" title="發音放慢">🐢 慢速</button>
+  <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="tabs">☰ 目錄</button>
 </div>
+<nav class="tabs" id="tabs" hidden aria-label="頁面目錄"></nav>
 <div class="lvbar"><span class="lvlab">程度</span><div class="lvseg" id="lvseg"></div><span class="lvnote" id="lvnote"></span></div>
 </header>
 <style>
@@ -94,7 +99,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .step b{display:block;font-size:13px;color:var(--soft)}
 .step strong{display:block;font-size:18px;margin:2px 0}
 .step span{font-size:14px;color:var(--soft)}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .scene{order:-1}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:16px}.hero>div:first-child{display:contents}.hero h1{order:0;margin:0}.hero .scene{order:1}.hero p{order:2;margin:0}.hero .cta{order:3;margin:0}}
 </style>
 <main>
 <section class="band view" id="v-home">
@@ -348,11 +353,17 @@ const YOON_H='きゃ,kya きゅ,kyu きょ,kyo しゃ,sha しゅ,shu しょ,sho 
 /* ---------- 分頁 ---------- */
 const TABS=[['home','🏠 首頁','var(--coral)'],['hira','あ 平假名','var(--coral)'],['kata','ア 片假名','var(--grape)'],['sound','🔈 發音','#20b77f'],['words','🍙 詞彙','var(--mint)'],['grammar','📝 句型','var(--sky)'],['travel','💬 常用句子','#ff8a3d'],['quiz','🎮 測驗','var(--grape)']];
 const tabsEl=document.getElementById('tabs');
-tabsEl.innerHTML=TABS.map(([id,l,c])=>`<button class="tab" role="tab" data-go="${id}" style="--c:${c}">${l}</button>`).join('');
+tabsEl.innerHTML=TABS.map(([id,l,c])=>`<button class="tab" data-go="${id}" style="--c:${c}">${l}</button>`).join('');
+const menuBtn=document.getElementById('menuBtn');
+function menu(open){tabsEl.hidden=!open;menuBtn.setAttribute('aria-expanded',open);menuBtn.textContent=open?'✕ 關閉':'☰ 目錄'}
+menuBtn.onclick=()=>menu(tabsEl.hidden);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+document.addEventListener('click',e=>{if(!tabsEl.hidden&&!e.target.closest('.top'))menu(false)});
 function show(id){if(!TABS.some(t=>t[0]===id))id='home';
   document.querySelector('.lvbar').classList.toggle('hide',['home','hira','kata','sound'].includes(id));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hide',v.id!=='v-'+id));
-  tabsEl.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.go===id;b.setAttribute('aria-selected',on);if(on)b.scrollIntoView({block:'nearest',inline:'center'})});
+  tabsEl.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.go===id;b.setAttribute('aria-selected',on);b.setAttribute('aria-current',on?'page':'false')});
+  const T=TABS.find(t=>t[0]===id);const cp=document.getElementById('curPage');cp.textContent=T[1];cp.style.setProperty('--c',T[2]);menu(false);
   if(id==='home'){renderStats();renderCourse()}if(id==='quiz')quizMenu();window.scrollTo(0,0);if(pending){const f=pending;pending=null;setTimeout(f,30)}renderUnitBar()}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();location.hash=g.dataset.go}});
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
