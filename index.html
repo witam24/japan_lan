@@ -100,7 +100,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <div class="hero">
     <div>
       <h1>零基礎開始，<br>一起<em>玩</em>出日語！</h1>
-      <p>由五十音開始，每張卡片一按就會讀出日語。內容分 🌱入門、🌿初級、🌳進階三個程度，用頂部的「程度」按鈕切換。學完假名、詞彙和句型，再背熟常用句子，12 月去日本就可以自己點餐、問路和購物啦！</p>
+      <p>由五十音開始，每張卡片一按就會讀出日語。內容分 🌱入門、🌿初級、🌳進階三個程度，在詞彙、句型和常用句子頁可以用「程度」按鈕切換。學完假名、詞彙和句型，再背熟常用句子。每天學一點，連續學習的天數會記錄在下面，慢慢累積就會看到進步！</p>
       <div class="cta"><button class="btn" data-go="hira">開始學平假名 →</button><button class="btn alt" data-go="travel">💬 常用句子</button></div>
     </div>
     <div class="scene">
@@ -289,7 +289,7 @@ function pickVoice(){if(!synth)return;const vs=synth.getVoices();jaVoice=vs.find
   document.getElementById('voiceWarn').classList.toggle('hide',!!jaVoice||!vs.length)}
 if(synth){pickVoice();synth.onvoiceschanged=pickVoice;setTimeout(()=>{if(!jaVoice&&synth.getVoices().length===0)document.getElementById('voiceWarn').classList.remove('hide')},2500)}
 else document.getElementById('voiceWarn').classList.remove('hide');
-function say(t){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=slow?0.6:0.9;synth.speak(u)}catch(e){}}
+function say(t){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=slow?0.6:0.9;synth.speak(u);markStudy()}catch(e){}}
 const slowBtn=document.getElementById('slow');
 slowBtn.setAttribute('aria-pressed',slow);
 slowBtn.onclick=()=>{slow=!slow;slowBtn.setAttribute('aria-pressed',slow);store.set('slow',slow)};
@@ -310,6 +310,7 @@ const TABS=[['home','🏠 首頁','var(--coral)'],['hira','あ 平假名','var(-
 const tabsEl=document.getElementById('tabs');
 tabsEl.innerHTML=TABS.map(([id,l,c])=>`<button class="tab" role="tab" data-go="${id}" style="--c:${c}">${l}</button>`).join('');
 function show(id){if(!TABS.some(t=>t[0]===id))id='home';
+  document.querySelector('.lvbar').classList.toggle('hide',['home','hira','kata'].includes(id));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hide',v.id!=='v-'+id));
   tabsEl.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.go===id;b.setAttribute('aria-selected',on);if(on)b.scrollIntoView({block:'nearest',inline:'center'})});
   if(id==='home')renderStats();if(id==='quiz')quizMenu();window.scrollTo(0,0)}
@@ -437,15 +438,19 @@ document.getElementById('tlist').addEventListener('click',e=>{const f=e.target.c
 
 /* ---------- 首頁統計與路線 ---------- */
 const hiraSet=HIRA.filter(Boolean).map(x=>x[0]),kataSet=KATA.filter(Boolean).map(x=>x[0]);
-function renderStats(){const hs=hiraSet.filter(k=>seen.has(k)).length,ks=kataSet.filter(k=>seen.has(k)).length;
-  const trip=store.get('trip','');let days='';
-  if(trip){const [y,m,d]=trip.split('-').map(Number);const t=new Date(y,m-1,d),now=new Date();now.setHours(0,0,0,0);const diff=Math.round((t-now)/864e5);days=diff>0?`還有 <b style="font-size:26px;color:var(--coral)">${diff}</b> 天出發！`:diff===0?'今天出發！いってらっしゃい 🎉':'旅程愉快嗎？おかえり！'}
+const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+let days=new Set(store.get('days',[]));
+function markStudy(){const k=dkey(new Date());if(!days.has(k)){days.add(k);store.set('days',[...days])}}
+function streak(){let n=0;const d=new Date();if(!days.has(dkey(d)))d.setDate(d.getDate()-1);while(days.has(dkey(d))){n++;d.setDate(d.getDate()-1)}return n}
+function renderStats(){const hs=hiraSet.filter(k=>seen.has(k)).length,ks=kataSet.filter(k=>seen.has(k)).length,st=streak();
+  const all=TRAVEL.flatMap(t=>t[4]),now=new Date(),di=Math.floor(new Date(now.getFullYear(),now.getMonth(),now.getDate())/864e5),dp=all[((di%all.length)+all.length)%all.length];
+  const week=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return `<i title="${dkey(d)}" style="flex:1;height:14px;border-radius:5px;background:${days.has(dkey(d))?'var(--sun)':'var(--line)'}"></i>`}).join('');
   document.getElementById('stats').innerHTML=`
   <div class="stat" style="--c:var(--coral)"><h3>平假名 已聽過</h3><div class="num">${hs}<span class="small muted"> / 46</span></div><div class="meter"><i style="width:${hs/46*100}%"></i></div></div>
   <div class="stat" style="--c:var(--grape)"><h3>片假名 已聽過</h3><div class="num">${ks}<span class="small muted"> / 46</span></div><div class="meter"><i style="width:${ks/46*100}%"></i></div></div>
+  <div class="stat" style="--c:var(--sun)"><h3>🔥 連續學習</h3><div class="num">${st}<span class="small muted"> 天</span></div><div style="display:flex;gap:4px;margin-top:4px">${week}</div><span class="small muted">最近 7 天・累計 ${days.size} 天</span></div>
   <div class="stat" style="--c:var(--mint)"><h3>收藏的句子</h3><div class="num">${favs.size}</div><span class="small muted">在「常用句子」按 ☆ 收藏</span></div>
-  <div class="stat" style="--c:var(--sun)"><h3>✈️ 出發倒數</h3><div class="trip"><label for="tripD" class="small">出發日：</label><input type="date" id="tripD" value="${esc(trip)}"></div><div style="margin-top:6px">${days||'<span class="small muted">填上出發日開始倒數</span>'}</div></div>`;
-  document.getElementById('tripD').onchange=e=>{store.set('trip',e.target.value);renderStats()}}
+  <div class="stat" style="--c:var(--sky);grid-column:1/-1;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="flex:1 1 240px"><h3>📅 今日一句 ${badge(dp[4])}</h3><div class="jp" style="font-size:26px;font-weight:800">${esc(dp[0])}</div><div class="small muted jp">${dp[1]?esc(dp[1])+'・':''}${esc(dp[2])}</div><div style="font-weight:700">${esc(dp[3])}</div></div><button class="say" style="--c:var(--sky);font-size:17px;min-height:52px;padding:0 22px" data-say="${esc(dp[1]||dp[0])}">🔊 聽一聽</button></div>`}
 
 /* ---------- 測驗 ---------- */
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
