@@ -17,6 +17,7 @@
 --coral:#ff6b6b;--sun:#ffc93c;--mint:#2fd39a;--grape:#9b5de5;--sky:#3bb8f0;--pink:#ff8fc7;--shadow:light-dark(#b9d8ef,#0b0d20)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.15;margin:0 0 .4em;text-wrap:balance}
 h2{font-size:clamp(26px,4vw,38px)}h3{font-size:20px}
@@ -100,8 +101,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <div class="hero">
     <div>
       <h1>零基礎開始，<br>一起<em>玩</em>出日語！</h1>
-      <p>由五十音開始，每張卡片一按就會讀出日語。內容分 🌱入門、🌿初級、🌳進階三個程度，在詞彙、句型和常用句子頁可以用「程度」按鈕切換。學完假名、詞彙和句型，再背熟常用句子。每天學一點，連續學習的天數會記錄在下面，慢慢累積就會看到進步！</p>
-      <div class="cta"><button class="btn" data-go="hira">開始學平假名 →</button><button class="btn alt" data-go="travel">💬 常用句子</button></div>
+      <p>跟著課程單元，由五十音一步步學起。每張卡片一按就會讀出日語；程度分 🌱入門、🌿初級、🌳進階。每天學一點，慢慢累積就會看到進步！</p>
+      <div class="cta"><button class="btn" id="heroGo" data-unit="0">開始第一課 →</button><button class="btn alt" data-go="travel">💬 常用句子</button></div>
     </div>
     <div class="scene">
       <svg viewBox="0 0 400 320" role="img" aria-label="飯糰吉祥物在富士山與櫻花前揮手打招呼">
@@ -125,7 +126,22 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       </svg>
     </div>
   </div>
+  <div class="cont" id="continue"></div>
   <div class="stats" id="stats"></div>
+<style>
+.cont{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--card);border-radius:24px;padding:18px 22px;margin-top:16px;box-shadow:0 6px 0 var(--shadow);border:3px solid var(--mint)}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+.ucol{background:var(--card);border-radius:22px;padding:14px;box-shadow:0 5px 0 var(--shadow)}
+.ucol ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.unit{width:100%;display:flex;gap:10px;align-items:center;border:0;background:var(--bg);border-radius:14px;padding:6px 10px;min-height:44px;text-align:left;font-size:15px}
+.unit i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;background:var(--line)}
+.unit.ok i{background:var(--mint);color:#fff}.unit.ok span{color:var(--soft)}
+.unit.now{outline:3px solid var(--coral)}.unit.now i{background:var(--coral);color:#fff}
+.linkbtn{border:0;background:none;color:var(--soft);font-size:13px;text-decoration:underline;min-height:44px}
+@media(max-width:820px){.cgrid{grid-template-columns:1fr}}
+</style>
+  <div class="head" style="margin-top:30px;margin-bottom:0"><div><h2>📚 課程單元</h2><p class="muted">由入門到進階共 <span id="ucount"></span> 個單元，依次序學最有系統。按任何單元都可以直接跳去學。</p></div><button class="linkbtn" id="resetCourse">重設單元進度</button></div>
+  <div class="cgrid" id="course"></div>
 </section>
 
 <!-- ========== 假名 ========== -->
@@ -169,6 +185,23 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <div class="detail" id="kataDetail"></div>
   <div class="kgrid" id="kataGrid"></div>
   <div class="tip" style="--c:var(--grape)">💡 長音「ー」表示把前面的音拉長一拍：ケーキ = ke-e-ki（蛋糕）。小「ッ」表示停頓一拍：サッカー = sa(k)-kā（足球）。</div>
+</section>
+
+<!-- ========== 發音 ========== -->
+<style>
+.pairs{display:grid;gap:8px;margin-top:10px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.pair .vs{font-weight:800;color:var(--soft);font-size:13px}
+.sb{border:3px solid var(--line);background:var(--bg);border-radius:16px;padding:8px;min-height:64px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sb:hover{border-color:var(--c)}
+.sb b{font-size:20px}.sb span{font-size:12px;color:var(--soft);line-height:1.3}
+.sing{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sing .sb{flex:1 1 120px}
+</style>
+<section class="band view hide" id="v-sound" style="--c:#20b77f">
+  <div class="head"><div><h2>🔈 發音規則 <span class="lv" style="--lc:#20b77f;font-size:14px">🌱 入門</span></h2><p>學完假名後，這些規則決定你讀得準不準。每組「對比」只差一點點，意思卻完全不同，按兩邊聽清楚分別。</p></div></div>
+  <div class="lessons" id="sounds"></div>
+  <div class="tip" style="--c:#20b77f">💡 發音靠瀏覽器語音朗讀，某些高低音未必完全準確。日後可配合日劇、動畫或 YouTube 多聽真人發音。</div>
 </section>
 
 <!-- ========== 詞彙 ========== -->
@@ -271,6 +304,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </section>
 </main>
 
+<style>
+#unitbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:4px solid var(--mint);box-shadow:0 -4px 20px rgba(0,0,0,.12)}
+.ubin{max-width:1240px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px max(4vw,14px)}
+.ubbtn{display:flex;gap:8px}.ubbtn .btn{font-size:15px;min-height:44px;padding:8px 16px}
+body:has(#unitbar:not(.hide)) footer{padding-bottom:110px}
+</style>
+<div id="unitbar" class="hide"></div>
 <footer class="band muted small" style="text-align:center">發音由瀏覽器內置的日語語音朗讀，不同裝置聲音會略有不同。がんばって！加油！</footer>
 
 <script>
@@ -306,14 +346,14 @@ const dak=(s,kata)=>s.split(' ').map(x=>{const [k,r]=x.split(',');return [kata?t
 const YOON_H='きゃ,kya きゅ,kyu きょ,kyo しゃ,sha しゅ,shu しょ,sho ちゃ,cha ちゅ,chu ちょ,cho にゃ,nya にゅ,nyu にょ,nyo ひゃ,hya ひゅ,hyu ひょ,hyo みゃ,mya みゅ,myu みょ,myo りゃ,rya りゅ,ryu りょ,ryo ぎゃ,gya ぎゅ,gyu ぎょ,gyo じゃ,ja じゅ,ju じょ,jo びゃ,bya びゅ,byu びょ,byo ぴゃ,pya ぴゅ,pyu ぴょ,pyo';
 
 /* ---------- 分頁 ---------- */
-const TABS=[['home','🏠 首頁','var(--coral)'],['hira','あ 平假名','var(--coral)'],['kata','ア 片假名','var(--grape)'],['words','🍙 詞彙','var(--mint)'],['grammar','📝 句型','var(--sky)'],['travel','💬 常用句子','#ff8a3d'],['quiz','🎮 測驗','var(--grape)']];
+const TABS=[['home','🏠 首頁','var(--coral)'],['hira','あ 平假名','var(--coral)'],['kata','ア 片假名','var(--grape)'],['sound','🔈 發音','#20b77f'],['words','🍙 詞彙','var(--mint)'],['grammar','📝 句型','var(--sky)'],['travel','💬 常用句子','#ff8a3d'],['quiz','🎮 測驗','var(--grape)']];
 const tabsEl=document.getElementById('tabs');
 tabsEl.innerHTML=TABS.map(([id,l,c])=>`<button class="tab" role="tab" data-go="${id}" style="--c:${c}">${l}</button>`).join('');
 function show(id){if(!TABS.some(t=>t[0]===id))id='home';
-  document.querySelector('.lvbar').classList.toggle('hide',['home','hira','kata'].includes(id));
+  document.querySelector('.lvbar').classList.toggle('hide',['home','hira','kata','sound'].includes(id));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hide',v.id!=='v-'+id));
   tabsEl.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.go===id;b.setAttribute('aria-selected',on);if(on)b.scrollIntoView({block:'nearest',inline:'center'})});
-  if(id==='home')renderStats();if(id==='quiz')quizMenu();window.scrollTo(0,0)}
+  if(id==='home'){renderStats();renderCourse()}if(id==='quiz')quizMenu();window.scrollTo(0,0);if(pending){const f=pending;pending=null;setTimeout(f,30)}renderUnitBar()}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();location.hash=g.dataset.go}});
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 
@@ -327,7 +367,7 @@ function kanaPage(kind){
   function render(mode){
     modeEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
     let h='';
-    if(mode==='basic'){data.forEach((it,i)=>{if(i%5===0)h+=`<div class="rowlab">${rowNames[i/5]}</div>`;
+    if(mode==='basic'){data.forEach((it,i)=>{if(i%5===0)h+=`<div class="rowlab" id="${kind}-r${i/5}">${rowNames[i/5]}</div>`;
       if(!it){h+='<span class="kana blank"></span>';return}
       h+=`<button class="kana ${seen.has(it[0])?'seen':''}" data-k="${i}"><span class="big jp">${esc(it[0])}</span><span class="ro">${esc(it[1])}</span><span class="ex">${it[5]} ${esc(it[2])}</span></button>`});
       detail(data[0])}
@@ -398,7 +438,7 @@ const LESSONS=[
 ];
 const LC=['var(--coral)','var(--sky)','var(--mint)','#ff8a3d','var(--grape)','var(--pink)','var(--sun)'];
 function renderLessons(){const list=LESSONS.map((l,i)=>[l,i]).filter(([l])=>lvOk(l[0]));
-  document.getElementById('lessons').innerHTML=list.map(([[L,t,f,n,ex],i])=>`<article class="lesson" style="--c:${LC[i%LC.length]}"><span class="n">第 ${i+1} 課</span> ${badge(L)}<h3 class="jp">${esc(t)}</h3><div class="formula jp">${f}</div><p class="small" style="margin:0">${n}</p><ul class="ex">${ex.map(([s,r,z])=>`<li class="exl"><button class="say mini" data-say="${esc(s)}" aria-label="播放">🔊</button><div><div class="s jp">${esc(s)}</div><div class="r">${esc(r)}</div><div class="z">${esc(z)}</div></div></li>`).join('')}</ul></article>`).join('')}
+  document.getElementById('lessons').innerHTML=list.map(([[L,t,f,n,ex],i])=>`<article class="lesson" id="les-${i}" style="--c:${LC[i%LC.length]}"><span class="n">第 ${i+1} 課</span> ${badge(L)}<h3 class="jp">${esc(t)}</h3><div class="formula jp">${f}</div><p class="small" style="margin:0">${n}</p><ul class="ex">${ex.map(([s,r,z])=>`<li class="exl"><button class="say mini" data-say="${esc(s)}" aria-label="播放">🔊</button><div><div class="s jp">${esc(s)}</div><div class="r">${esc(r)}</div><div class="z">${esc(z)}</div></div></li>`).join('')}</ul></article>`).join('')}
 
 /* ---------- 常用句子 [組別, 圖示, 類別, 顏色, 句子[日文, 讀音, 羅馬字, 中文, 程度, 必學]] ---------- */
 const TRAVEL=[
@@ -491,6 +531,65 @@ function answer(o){const q=Q.list[Q.i];Q.locked=true;const ok=o.dataset.v===q.a;
 function endQuiz(){const s=Q.score,m=MODES[Q.mode];if(best[Q.mode]==null||s>best[Q.mode]){best[Q.mode]=s;store.set('best',best)}
   const face=s>=9?'🏆':s>=7?'🌟':s>=5?'😊':'💪',msg=s>=9?'すごい！太厲害了！':s>=7?'よくできました！做得好！':s>=5?'いいね！繼續加油！':'がんばって！多練習幾次就會進步！';
   box.innerHTML=`<div class="qcard" style="--c:${m.c}"><div class="result">${face}</div><h2>${s} / 10</h2><p style="font-size:18px;font-weight:700">${msg}</p><div class="dots">${Q.res.map(r=>`<i class="${r?'g':'r'}"></i>`).join('')}</div><div class="cta" style="justify-content:center"><button class="btn" id="qagain">再玩一次</button><button class="btn alt" id="qback">選其他模式</button></div></div>`}
+
+/* ---------- 發音規則 [標題, 說明, 對比組, 單獨例子]；例子 [顯示, 朗讀, 羅馬字, 中文] ---------- */
+const SOUND=[
+ ['五個母音','日語只有 a・i・u・e・o 五個母音，每個都短而清楚。u 的嘴唇不用像普通話那樣圓。',[],[['あいうえお','あいうえお','a i u e o','五個母音'],['あい','愛','ai','愛'],['うえ','上','ue','上面'],['いえ','家','ie','家'],['あお','青','ao','藍色']]],
+ ['濁音・半濁音','右上角加「゛」：k→g、s→z、t→d、h→b；加「゜」：h→p。只差兩點，意思就不同！',[[['かき','柿','kaki','柿子'],['かぎ','鍵','kagi','鑰匙']],[['てんき','天気','tenki','天氣'],['でんき','電気','denki','電燈']],[['ふた','蓋','futa','蓋子'],['ぶた','豚','buta','豬']]],[]],
+ ['長音（拉長一拍）','母音拉長一拍才算長音。寫法：あ段+あ、い段+い、う段+う、え段+い、お段+う；片假名用「ー」。短讀長讀，意思不同。',[[['おばさん','おばさん','obasan','阿姨'],['おばあさん','おばあさん','obāsan','婆婆']],[['おじさん','おじさん','ojisan','叔叔'],['おじいさん','おじいさん','ojīsan','爺爺']],[['ビル','ビル','biru','大廈'],['ビール','ビール','bīru','啤酒']]],[]],
+ ['促音「っ」（停一拍）','細寫的「っ／ッ」本身不發音，而是停頓一拍，再急促地讀下一個音。',[[['きて','来て','kite','來'],['きって','切手','kitte','郵票']],[['おと','音','oto','聲音'],['おっと','夫','otto','丈夫']]],[['ざっし','雑誌','zasshi','雜誌'],['きっぷ','切符','kippu','車票'],['サッカー','サッカー','sakkā','足球']]],
+ ['撥音「ん」','ん 自己算一拍。在 b・m・p 前讀似「m」，在 k・g 前讀似「ng」，其他時候讀「n」。',[],[['ほん','本','hon','書'],['さんぽ','散歩','sanpo','散步'],['りんご','りんご','ringo','蘋果'],['せんせい','先生','sensei','老師']]],
+ ['拗音（大小寫）','い段字＋細寫 ゃ・ゅ・ょ 合成一拍。寫成大字就變兩拍，意思完全不同！',[[['びよういん','美容院','biyōin','美容院'],['びょういん','病院','byōin','醫院']],[['じゆう','自由','jiyū','自由'],['じゅう','十','jū','十']]],[]],
+ ['助詞的特別讀法','は、を、へ 作助詞時讀法不同：は 讀 wa、を 讀 o、へ 讀 e。',[],[['わたしは','わたしは','watashi wa','我（是）'],['みずを','水を','mizu o','把水'],['にほんへ','日本へ','nihon e','往日本'],['こんにちは','こんにちは','konnichiwa','你好']]],
+ ['母音弱化','です、ます 最後的 u 通常輕得幾乎聽不到；「す」「し」夾在 k・t 等音之間時也會輕讀。',[],[['です','です','des(u)','是'],['ありがとうございます','ありがとうございます','arigatō gozaimas(u)','非常感謝'],['すき','好き','s(u)ki','喜歡']]],
+ ['高低音','日語用音的高低（不是聲調）分辨部分詞語。同樣的假名，高低不同，意思也不同。',[[['あめ（雨）','雨','áme','雨'],['あめ（飴）','飴','amé','糖果']],[['はし（箸）','箸','háshi','筷子'],['はし（橋）','橋','hashí','橋']]],[]]
+];
+const sb=([d,s,r,z])=>`<button class="sb" data-say="${esc(s)}"><b class="jp">${esc(d)}</b><span>${esc(r)}・${esc(z)}</span></button>`;
+document.getElementById('sounds').innerHTML=SOUND.map(([t,n,pairs,sing],i)=>`<article class="lesson" id="snd-${i}" style="--c:${LC[i%LC.length]}"><span class="n">規則 ${i+1}</span><h3>${esc(t)}</h3><p class="small" style="margin:0">${esc(n)}</p>${pairs.length?`<div class="pairs">${pairs.map(([a,b])=>`<div class="pair">${sb(a)}<span class="vs">對比</span>${sb(b)}</div>`).join('')}</div>`:''}${sing.length?`<div class="sing">${sing.map(sb).join('')}</div>`:''}</article>`).join('');
+
+/* ---------- 課程單元 ---------- */
+const U=(L,title,t,a)=>({L,title,t,a:a||{}});
+const COURSE=[
+ U(1,'五個母音','sound',{card:0}),U(1,'平假名 あ行・か行','hira',{row:0}),U(1,'平假名 さ行・た行','hira',{row:2}),U(1,'平假名 な行・は行','hira',{row:4}),U(1,'平假名 ま行〜ん','hira',{row:6}),
+ U(1,'濁音・半濁音','sound',{card:1}),U(1,'測驗：平假名','quiz',{mode:'h2r'}),U(1,'片假名 ア〜ト','kata',{row:0}),U(1,'片假名 ナ〜ン','kata',{row:4}),
+ U(1,'長音・促音','sound',{card:2}),U(1,'撥音・拗音','sound',{card:4}),U(1,'測驗：片假名','quiz',{mode:'k2r'}),
+ U(1,'詞彙：問候','words',{cat:'👋 問候'}),U(1,'詞彙：數字','words',{cat:'🔢 數字'}),U(1,'句型：AはBです、〜か','grammar',{les:0}),U(1,'句子：自我介紹','travel',{sec:0}),
+ U(1,'助詞讀法、母音弱化','sound',{card:6}),U(1,'詞彙：食物','words',{cat:'🍣 食物'}),U(1,'句型：これ・それ・あれ、をください','grammar',{les:2}),U(1,'句子：救命基本句','travel',{sec:5}),
+ U(1,'句型：どこですか、數東西','grammar',{les:4}),U(1,'詞彙：顏色・人物','words',{cat:'🎨 顏色'}),U(1,'句子：日常寒暄','travel',{sec:1}),U(1,'測驗：入門詞彙','quiz',{mode:'word'}),
+ U(2,'詞彙：動詞','words',{cat:'🏃 動詞'}),U(2,'句型：ます・ません・ました','grammar',{les:6}),U(2,'句型：〜たいです','grammar',{les:7}),U(2,'詞彙：地方','words',{cat:'🏙️ 地方'}),
+ U(2,'句型：〜てください、〜てもいいですか','grammar',{les:8}),U(2,'句子：交通・問路','travel',{sec:7}),U(2,'詞彙：時間・形容詞','words',{cat:'⏰ 時間'}),U(2,'句型：〜ましょう','grammar',{les:10}),
+ U(2,'句子：餐廳・購物','travel',{sec:10}),U(2,'高低音','sound',{card:8}),U(2,'測驗：初級句子','quiz',{mode:'travel'}),
+ U(3,'詞彙：天氣・季節','words',{cat:'❄️ 天氣・季節'}),U(3,'句型：〜たことがあります','grammar',{les:11}),U(3,'句型：〜から（因為）','grammar',{les:12}),U(3,'詞彙：星期','words',{cat:'🗓️ 星期'}),
+ U(3,'句型：〜かったです、〜と思います','grammar',{les:13}),U(3,'句子：回應・感受','travel',{sec:2}),U(3,'句子：緊急・冬天','travel',{sec:13}),U(3,'測驗：進階句子','quiz',{mode:'travel'})
+];
+let done=new Set(store.get('done',[])),curUnit=null,pending=null;
+const nextUnit=()=>COURSE.findIndex((_,i)=>!done.has(i));
+function setLevel(L){lv=L;store.set('lv',lv);renderLv();renderWords();renderLessons();renderTravel()}
+function goUnit(i){curUnit=i;const u=COURSE[i];pending=()=>applyUnit(u);if(location.hash.slice(1)===u.t)show(u.t);else location.hash=u.t}
+function scrollEl(el){if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60)}
+function applyUnit(u){const a=u.a;
+  if(u.t==='hira'||u.t==='kata'){document.querySelector(`#${u.t}Mode [data-m="basic"]`).click();scrollEl(document.getElementById(`${u.t}-r${a.row}`))}
+  else if(u.t==='sound')scrollEl(document.getElementById('snd-'+a.card));
+  else if(u.t==='words'){setLevel(u.L);wcat=a.cat;renderWords()}
+  else if(u.t==='grammar'){setLevel(u.L);scrollEl(document.getElementById('les-'+a.les))}
+  else if(u.t==='travel'){setLevel(u.L);scrollEl(document.getElementById('ts'+a.sec))}
+  else if(u.t==='quiz'){setLevel(u.L);startQuiz(a.mode)}
+  renderUnitBar()}
+const ubar=document.getElementById('unitbar');
+function renderUnitBar(){const page=location.hash.slice(1)||'home';
+  if(curUnit===null||COURSE[curUnit].t!==page){ubar.classList.add('hide');return}
+  const u=COURSE[curUnit];ubar.classList.remove('hide');
+  ubar.innerHTML=`<div class="ubin"><span>📚 單元 ${curUnit+1}　<b>${esc(u.title)}</b></span><span class="ubbtn"><button class="btn" id="ubDone" style="background:var(--mint)">${done.has(curUnit)?'✓ 已完成，下一個':'✓ 學完了，下一個'}</button><button class="btn alt" id="ubClose" aria-label="關閉">✕</button></span></div>`}
+ubar.addEventListener('click',e=>{if(e.target.closest('#ubClose')){curUnit=null;renderUnitBar();return}
+  if(e.target.closest('#ubDone')){done.add(curUnit);store.set('done',[...done]);markStudy();const n=nextUnit();if(n<0){curUnit=null;location.hash='home';return}goUnit(n)}});
+function renderCourse(){const n=nextUnit();document.getElementById('ucount').textContent=COURSE.length;
+  const cont=document.getElementById('continue');
+  cont.innerHTML=n<0?`<div><h3>🎓 全部 ${COURSE.length} 個單元完成！</h3><p class="small muted" style="margin:0">太厲害了！可以繼續用測驗和常用句子溫習。</p></div>`:
+   `<div style="flex:1 1 260px"><div class="small muted">繼續學習・單元 ${n+1} / ${COURSE.length} ${badge(COURSE[n].L)}</div><h3 style="font-size:24px;margin:4px 0">${esc(COURSE[n].title)}</h3><div class="meter" style="--c:var(--mint)"><i style="width:${done.size/COURSE.length*100}%"></i></div><div class="small muted" style="margin-top:4px">已完成 ${done.size} 個單元</div></div><button class="btn" data-unit="${n}" style="font-size:19px;padding:14px 26px">▶ 開始學習</button>`;
+  document.getElementById('course').innerHTML=[1,2,3].map(L=>`<div class="ucol"><h3>${LV[L][0]}</h3><ol>${COURSE.map((u,i)=>u.L===L?`<li><button class="unit ${done.has(i)?'ok':''} ${i===n?'now':''}" data-unit="${i}"><i>${done.has(i)?'✓':i+1}</i><span>${esc(u.title)}</span></button></li>`:'').join('')}</ol></div>`).join('');
+  const cta=document.getElementById('heroGo');cta.dataset.unit=n<0?0:n;cta.textContent=n<=0?'開始第一課 →':'繼續學習 →'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-unit]');if(b){e.preventDefault();goUnit(+b.dataset.unit)}});
+document.getElementById('resetCourse').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){done=new Set();store.set('done',[]);delete b.dataset.sure;b.textContent='重設單元進度';renderCourse()}else{b.dataset.sure=1;b.textContent='再按一次確認重設'}};
 
 /* ---------- 啟動 ---------- */
 renderLv();kanaPage('hira');kanaPage('kata');renderWords();renderLessons();renderTravel();
