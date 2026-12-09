@@ -126,9 +126,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     </div>
   </div>
   <div class="stats" id="stats"></div>
-  <h2 style="margin-top:34px">七天學習路線</h2>
-  <p class="muted" style="margin:0">每天 20–30 分鐘就夠。按一下卡片直接去那一課。七天完成入門後，把頂部程度切換到 🌿 初級、🌳 進階，用同樣路線再學一輪。</p>
-  <div class="path" id="path"></div>
 </section>
 
 <!-- ========== 假名 ========== -->
@@ -449,8 +446,6 @@ function renderStats(){const hs=hiraSet.filter(k=>seen.has(k)).length,ks=kataSet
   <div class="stat" style="--c:var(--mint)"><h3>收藏的句子</h3><div class="num">${favs.size}</div><span class="small muted">在「常用句子」按 ☆ 收藏</span></div>
   <div class="stat" style="--c:var(--sun)"><h3>✈️ 出發倒數</h3><div class="trip"><label for="tripD" class="small">出發日：</label><input type="date" id="tripD" value="${esc(trip)}"></div><div style="margin-top:6px">${days||'<span class="small muted">填上出發日開始倒數</span>'}</div></div>`;
   document.getElementById('tripD').onchange=e=>{store.set('trip',e.target.value);renderStats()}}
-const PATH=[['第 1 天','あ〜な行','平假名前半，聽+跟讀','hira','var(--coral)'],['第 2 天','は〜ん行','平假名後半＋濁音','hira','var(--pink)'],['第 3 天','片假名','對照平假名學習','kata','var(--grape)'],['第 4 天','入門詞彙','問候、數字、食物','words','var(--mint)'],['第 5 天','入門句型','です、か、ください','grammar','var(--sky)'],['第 6 天','常用句子','先背「必學」標籤','travel','#ff8a3d'],['第 7 天','小測驗','全部挑戰一次','quiz','var(--sun)']];
-document.getElementById('path').innerHTML=PATH.map(([d,t,s,g,c])=>`<button class="step" data-go="${g}" style="--c:${c}"><b>${d}</b><strong>${t}</strong><span>${s}</span></button>`).join('');
 
 /* ---------- 測驗 ---------- */
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
