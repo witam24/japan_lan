@@ -37,6 +37,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .topin{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px max(4vw,14px)}
 .logo{font-weight:800;font-size:20px;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .logo b{color:var(--coral)}
+.logo{color:inherit;text-decoration:none;border-radius:14px;padding:2px 6px 2px 2px;min-height:44px;transition:transform .15s}.logo:hover{transform:scale(1.05)}
 .cur{flex:1;font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--c,var(--coral))}
 .menu{flex:none;border:0;border-radius:999px;padding:8px 16px;min-height:44px;background:var(--coral);color:#fff;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .menu[aria-expanded=true]{background:var(--ink);color:var(--bg)}
@@ -50,7 +51,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 @media(max-width:700px){.logo span{display:none}}
 </style>
 <header class="top"><div class="topin">
-  <div class="logo"><svg width="34" height="34" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 C44 6 54 34 54 42 C54 52 44 56 30 56 C16 56 6 52 6 42 C6 34 16 6 30 6Z" fill="#fff" stroke="#22264a" stroke-width="3"/><rect x="16" y="38" width="28" height="18" rx="3" fill="#22264a"/><circle cx="23" cy="30" r="3" fill="#22264a"/><circle cx="37" cy="30" r="3" fill="#22264a"/><circle cx="18" cy="35" r="3" fill="#ff8fc7"/><circle cx="42" cy="35" r="3" fill="#ff8fc7"/></svg><span>日語<b>小樂園</b></span></div>
+  <a class="logo" href="#home" data-go="home" aria-label="回到首頁" title="回到首頁"><svg width="34" height="34" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 C44 6 54 34 54 42 C54 52 44 56 30 56 C16 56 6 52 6 42 C6 34 16 6 30 6Z" fill="#fff" stroke="#22264a" stroke-width="3"/><rect x="16" y="38" width="28" height="18" rx="3" fill="#22264a"/><circle cx="23" cy="30" r="3" fill="#22264a"/><circle cx="37" cy="30" r="3" fill="#22264a"/><circle cx="18" cy="35" r="3" fill="#ff8fc7"/><circle cx="42" cy="35" r="3" fill="#ff8fc7"/></svg><span>日語<b>小樂園</b></span></a>
   <span class="cur" id="curPage"></span>
   <button class="slow" id="slow" aria-pressed="false" title="發音放慢">🐢 慢速</button>
   <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="tabs">☰ 目錄</button>
@@ -353,7 +354,7 @@ const YOON_H='きゃ,kya きゅ,kyu きょ,kyo しゃ,sha しゅ,shu しょ,sho 
 /* ---------- 分頁 ---------- */
 const TABS=[['home','🏠 首頁','var(--coral)'],['hira','あ 平假名','var(--coral)'],['kata','ア 片假名','var(--grape)'],['sound','🔈 發音','#20b77f'],['words','🍙 詞彙','var(--mint)'],['grammar','📝 句型','var(--sky)'],['travel','💬 常用句子','#ff8a3d'],['quiz','🎮 測驗','var(--grape)']];
 const tabsEl=document.getElementById('tabs');
-tabsEl.innerHTML=TABS.map(([id,l,c])=>`<button class="tab" data-go="${id}" style="--c:${c}">${l}</button>`).join('');
+tabsEl.innerHTML=TABS.filter(t=>t[0]!=='home').map(([id,l,c])=>`<button class="tab" data-go="${id}" style="--c:${c}">${l}</button>`).join('');
 const menuBtn=document.getElementById('menuBtn');
 function menu(open){tabsEl.hidden=!open;menuBtn.setAttribute('aria-expanded',open);menuBtn.textContent=open?'✕ 關閉':'☰ 目錄'}
 menuBtn.onclick=()=>menu(tabsEl.hidden);
