@@ -364,7 +364,7 @@ function show(id){if(!TABS.some(t=>t[0]===id))id='home';
   document.querySelector('.lvbar').classList.toggle('hide',['home','hira','kata','sound'].includes(id));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hide',v.id!=='v-'+id));
   tabsEl.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.go===id;b.setAttribute('aria-selected',on);b.setAttribute('aria-current',on?'page':'false')});
-  const T=TABS.find(t=>t[0]===id);const cp=document.getElementById('curPage');cp.textContent=T[1];cp.style.setProperty('--c',T[2]);menu(false);
+  const T=TABS.find(t=>t[0]===id);const cp=document.getElementById('curPage');cp.textContent=id==='home'?'':T[1];cp.style.setProperty('--c',T[2]);menu(false);
   if(id==='home'){renderStats();renderCourse()}if(id==='quiz')quizMenu();window.scrollTo(0,0);if(pending){const f=pending;pending=null;setTimeout(f,30)}renderUnitBar()}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();location.hash=g.dataset.go}});
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
