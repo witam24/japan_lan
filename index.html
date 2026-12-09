@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>日語小樂園</title>
-<meta name="claude:search" content="一個色彩繽紛、童趣風格的日語零基礎自學網頁。可以點擊平假名、片假名、詞彙和句子聆聽日語發音，做小測驗，並查閱日本旅行常用語。類似兒童語言學習App或互動五十音表。">
+<meta name="claude:search" content="一個色彩繽紛、童趣風格的日語零基礎自學網頁。可以點擊平假名、片假名、詞彙和句子聆聽日語發音，做小測驗，內容分入門、初級、進階三個程度，並有按類別整理的日常及旅行常用句子。類似兒童語言學習App或互動五十音表。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -49,7 +49,20 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <div class="logo"><svg width="34" height="34" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 C44 6 54 34 54 42 C54 52 44 56 30 56 C16 56 6 52 6 42 C6 34 16 6 30 6Z" fill="#fff" stroke="#22264a" stroke-width="3"/><rect x="16" y="38" width="28" height="18" rx="3" fill="#22264a"/><circle cx="23" cy="30" r="3" fill="#22264a"/><circle cx="37" cy="30" r="3" fill="#22264a"/><circle cx="18" cy="35" r="3" fill="#ff8fc7"/><circle cx="42" cy="35" r="3" fill="#ff8fc7"/></svg><span>日語<b>小樂園</b></span></div>
   <nav class="tabs" role="tablist" id="tabs"></nav>
   <button class="slow" id="slow" aria-pressed="false" title="發音放慢">🐢 慢速</button>
-</div></header>
+</div>
+<div class="lvbar"><span class="lvlab">程度</span><div class="lvseg" id="lvseg"></div><span class="lvnote" id="lvnote"></span></div>
+</header>
+<style>
+.lvbar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:0 max(4vw,14px) 8px;overflow-x:auto;scrollbar-width:none}
+.lvbar::-webkit-scrollbar{display:none}
+.lvlab{flex:none;font-weight:800;font-size:14px;color:var(--soft)}
+.lvseg{display:flex;gap:6px;flex:none}
+.lvseg button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;min-height:40px;font-weight:700;font-size:14px;white-space:nowrap}
+.lvseg button[aria-pressed=true]{background:var(--lc,var(--ink));border-color:var(--lc,var(--ink));color:#fff}
+.lvnote{flex:none;font-size:13px;color:var(--soft);white-space:nowrap}
+.lv{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:0 6px;color:#fff;background:var(--lc);vertical-align:2px;white-space:nowrap}
+@media(max-width:600px){.lvnote{display:none}}
+</style>
 <div id="voiceWarn" class="hide" style="background:var(--sun);color:#22264a;padding:8px max(4vw,14px);font-size:14px;font-weight:700;text-align:center">你的瀏覽器暫時找不到日語語音，可能聽不到發音。建議用 Chrome、Edge 或 iPhone/iPad 的 Safari 開啟；Windows 可在「設定 › 時間與語言 › 語音」加入日語。</div>
 
 <!-- ========== 首頁 ========== -->
@@ -87,8 +100,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <div class="hero">
     <div>
       <h1>零基礎開始，<br>一起<em>玩</em>出日語！</h1>
-      <p>由五十音開始，每張卡片一按就會讀出日語。學完假名、詞彙和句型，再背熟旅行常用語，12 月去日本就可以自己點餐、問路和購物啦！</p>
-      <div class="cta"><button class="btn" data-go="hira">開始學平假名 →</button><button class="btn alt" data-go="travel">✈️ 旅行用語</button></div>
+      <p>由五十音開始，每張卡片一按就會讀出日語。內容分 🌱入門、🌿初級、🌳進階三個程度，用頂部的「程度」按鈕切換。學完假名、詞彙和句型，再背熟常用句子，12 月去日本就可以自己點餐、問路和購物啦！</p>
+      <div class="cta"><button class="btn" data-go="hira">開始學平假名 →</button><button class="btn alt" data-go="travel">💬 常用句子</button></div>
     </div>
     <div class="scene">
       <svg viewBox="0 0 400 320" role="img" aria-label="飯糰吉祥物在富士山與櫻花前揮手打招呼">
@@ -114,7 +127,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   </div>
   <div class="stats" id="stats"></div>
   <h2 style="margin-top:34px">七天學習路線</h2>
-  <p class="muted" style="margin:0">每天 20–30 分鐘就夠。按一下卡片直接去那一課。</p>
+  <p class="muted" style="margin:0">每天 20–30 分鐘就夠。按一下卡片直接去那一課。七天完成入門後，把頂部程度切換到 🌿 初級、🌳 進階，用同樣路線再學一輪。</p>
   <div class="path" id="path"></div>
 </section>
 
@@ -146,7 +159,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 @media(max-width:520px){.kgrid{gap:6px}.kana{border-radius:14px;padding:8px 2px 6px}.kana .ex{display:none}.detail{grid-template-columns:1fr;text-align:center}}
 </style>
 <section class="band view hide" id="v-hira" style="--c:var(--coral)">
-  <div class="head"><div><h2>平假名 ひらがな</h2><p>日語最基本的字母，共 46 個。<b>按卡片聽發音</b>，聽過的會亮起 ★。先由「あ行」讀到「な行」，一天學兩三行就好。</p></div>
+  <div class="head"><div><h2>平假名 ひらがな <span class="lv" style="--lc:#20b77f;font-size:14px">🌱 入門</span></h2><p>日語最基本的字母，共 46 個。<b>按卡片聽發音</b>，聽過的會亮起 ★。先由「あ行」讀到「な行」，一天學兩三行就好。</p></div>
   <div class="seg" id="hiraMode"><button aria-pressed="true" data-m="basic">清音 46 個</button><button aria-pressed="false" data-m="dak">濁音・半濁音</button><button aria-pressed="false" data-m="yoon">拗音</button></div></div>
   <div class="detail" id="hiraDetail"></div>
   <div class="kgrid" id="hiraGrid"></div>
@@ -154,7 +167,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </section>
 
 <section class="band view hide" id="v-kata" style="--c:var(--grape)">
-  <div class="head"><div><h2>片假名 カタカナ</h2><p>發音和平假名完全一樣，只是字形比較「有稜角」。主要用來寫外來語，例如 コーヒー（咖啡）、ホテル（酒店）。在日本餐牌和車站會經常見到！</p></div>
+  <div class="head"><div><h2>片假名 カタカナ <span class="lv" style="--lc:#20b77f;font-size:14px">🌱 入門</span></h2><p>發音和平假名完全一樣，只是字形比較「有稜角」。主要用來寫外來語，例如 コーヒー（咖啡）、ホテル（酒店）。在日本餐牌和車站會經常見到！</p></div>
   <div class="seg" id="kataMode"><button aria-pressed="true" data-m="basic">清音 46 個</button><button aria-pressed="false" data-m="dak">濁音・半濁音</button><button aria-pressed="false" data-m="yoon">拗音</button></div></div>
   <div class="detail" id="kataDetail"></div>
   <div class="kgrid" id="kataGrid"></div>
@@ -197,7 +210,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .say.mini{min-width:44px;padding:0;font-size:18px}
 </style>
 <section class="band view hide" id="v-grammar" style="--c:var(--sky)">
-  <div class="head"><div><h2>基本句型</h2><p>只要掌握這 8 個句型，加上詞彙替換，就可以造出很多句子。按 🔊 聽整句。</p></div></div>
+  <div class="head"><div><h2>基本句型</h2><p>共 15 課，由入門到進階排列。掌握句型，再替換詞彙，就可以造出很多句子。按 🔊 聽整句。</p></div></div>
   <div class="tip" style="--c:var(--sky)">📏 日語語序是「主語 → 受詞 → 動詞」，動詞永遠放最後。助詞（は、を、に、か）像小膠水，黏在詞後面表示它的角色。</div>
   <div class="lessons" id="lessons"></div>
 </section>
@@ -221,8 +234,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .alert b{font-size:22px}
 </style>
 <section class="band view hide" id="v-travel" style="--c:var(--coral)">
-  <div class="head"><div><h2>✈️ 日本旅行用語</h2><p>標有 <span style="background:var(--sun);color:#22264a;border-radius:6px;padding:0 6px;font-size:13px;font-weight:800">必學</span> 的句子最實用，先背熟它們。按 ☆ 收藏，旅行時打開「我的收藏」快速查看。</p></div></div>
-  <div class="tbar"><input id="tsearch" type="search" placeholder="搜尋：例如 埋單、車站、免稅…" aria-label="搜尋旅行用語">
+  <div class="head"><div><h2>💬 常用句子</h2><p>日常生活和旅行常用的句子，按類別排好，每句都標了程度。標有 <span style="background:var(--sun);color:#22264a;border-radius:6px;padding:0 6px;font-size:13px;font-weight:800">必學</span> 的句子最實用，先背熟它們。按 ☆ 收藏，旅行時打開「我的收藏」快速查看。</p></div>
+  <div class="seg" id="tgroup" style="--c:var(--coral)"><button data-g="all" aria-pressed="true">全部</button><button data-g="life" aria-pressed="false">🏠 日常生活</button><button data-g="trip" aria-pressed="false">✈️ 旅行</button></div></div>
+  <div class="tbar"><input id="tsearch" type="search" placeholder="搜尋：例如 埋單、車站、自我介紹…" aria-label="搜尋常用句子">
   <div class="seg" style="--c:var(--sun)"><button id="mustBtn" aria-pressed="false">只看必學</button><button id="favBtn" aria-pressed="false">⭐ 我的收藏</button></div></div>
   <div class="seg" id="tjump" style="--c:var(--coral)"></div>
   <div id="tlist"></div>
@@ -295,7 +309,7 @@ const dak=(s,kata)=>s.split(' ').map(x=>{const [k,r]=x.split(',');return [kata?t
 const YOON_H='きゃ,kya きゅ,kyu きょ,kyo しゃ,sha しゅ,shu しょ,sho ちゃ,cha ちゅ,chu ちょ,cho にゃ,nya にゅ,nyu にょ,nyo ひゃ,hya ひゅ,hyu ひょ,hyo みゃ,mya みゅ,myu みょ,myo りゃ,rya りゅ,ryu りょ,ryo ぎゃ,gya ぎゅ,gyu ぎょ,gyo じゃ,ja じゅ,ju じょ,jo びゃ,bya びゅ,byu びょ,byo ぴゃ,pya ぴゅ,pyu ぴょ,pyo';
 
 /* ---------- 分頁 ---------- */
-const TABS=[['home','🏠 首頁','var(--coral)'],['hira','あ 平假名','var(--coral)'],['kata','ア 片假名','var(--grape)'],['words','🍙 詞彙','var(--mint)'],['grammar','📝 句型','var(--sky)'],['travel','✈️ 旅行用語','#ff8a3d'],['quiz','🎮 測驗','var(--grape)']];
+const TABS=[['home','🏠 首頁','var(--coral)'],['hira','あ 平假名','var(--coral)'],['kata','ア 片假名','var(--grape)'],['words','🍙 詞彙','var(--mint)'],['grammar','📝 句型','var(--sky)'],['travel','💬 常用句子','#ff8a3d'],['quiz','🎮 測驗','var(--grape)']];
 const tabsEl=document.getElementById('tabs');
 tabsEl.innerHTML=TABS.map(([id,l,c])=>`<button class="tab" role="tab" data-go="${id}" style="--c:${c}">${l}</button>`).join('');
 function show(id){if(!TABS.some(t=>t[0]===id))id='home';
@@ -333,58 +347,91 @@ function kanaPage(kind){
   render('basic')}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){e.stopPropagation();say(s.dataset.say)}});
 
-/* ---------- 詞彙 [假名, 漢字, 羅馬字, 中文, 圖] ---------- */
+/* ---------- 程度 ---------- */
+const LV=[['全部','#5b6290'],['🌱 入門','#20b77f'],['🌿 初級','#1f9ad6'],['🌳 進階','#8a4fd6']];
+const LVNOTE=['顯示所有程度的內容','認識假名、打招呼、簡單一句話','可以用動詞、請求和說明','可以表達經驗、原因和想法'];
+let lv=store.get('lv',0);
+const badge=n=>`<span class="lv" style="--lc:${LV[n][1]}">${LV[n][0]}</span>`;
+const lvOk=n=>lv===0||n===lv;
+const lvseg=document.getElementById('lvseg');
+function renderLv(){lvseg.innerHTML=LV.map(([l,c],i)=>`<button data-lv="${i}" style="--lc:${c}" aria-pressed="${i===lv}">${l}</button>`).join('');document.getElementById('lvnote').textContent=LVNOTE[lv]}
+lvseg.addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b)return;lv=+b.dataset.lv;store.set('lv',lv);renderLv();renderWords();renderLessons();renderTravel();quizMenu()});
+
+/* ---------- 詞彙 [假名, 漢字, 羅馬字, 中文, 圖]；分類名稱: [程度, 詞彙] ---------- */
 const WORDS={
- '👋 問候':[['おはようございます','','ohayō gozaimasu','早晨／早安','☀️'],['こんにちは','','konnichiwa','你好','🙋'],['こんばんは','','konbanwa','晚上好','🌙'],['さようなら','','sayōnara','再見','👋'],['おやすみなさい','','oyasuminasai','晚安','😴'],['ありがとう','','arigatō','謝謝','🙏'],['すみません','','sumimasen','不好意思／對不起','🙇'],['はい','','hai','是／好的','👍'],['いいえ','','iie','不是','🙅'],['どうぞ','','dōzo','請（遞東西時）','🤲']],
- '🔢 數字':[['いち','一','ichi','1','1'],['に','二','ni','2','2'],['さん','三','san','3','3'],['よん','四','yon','4','4'],['ご','五','go','5','5'],['ろく','六','roku','6','6'],['なな','七','nana','7','7'],['はち','八','hachi','8','8'],['きゅう','九','kyū','9','9'],['じゅう','十','jū','10','10'],['ひゃく','百','hyaku','100','100'],['せん','千','sen','1,000','1000'],['まん','万','man','10,000','1萬'],['えん','円','en','日圓','¥']],
- '🍣 食物':[['みず','水','mizu','水','💧'],['おちゃ','お茶','ocha','茶','🍵'],['ごはん','ご飯','gohan','飯','🍚'],['ラーメン','','rāmen','拉麵','🍜'],['すし','寿司','sushi','壽司','🍣'],['たまご','卵','tamago','蛋','🥚'],['とりにく','鶏肉','toriniku','雞肉','🍗'],['パン','','pan','麵包','🍞'],['いちご','苺','ichigo','士多啤梨／草莓','🍓'],['ケーキ','','kēki','蛋糕','🍰'],['コーヒー','','kōhī','咖啡','☕'],['ビール','','bīru','啤酒','🍺']],
- '🎨 顏色':[['あか','赤','aka','紅色','🔴'],['あお','青','ao','藍色','🔵'],['きいろ','黄色','kiiro','黃色','🟡'],['みどり','緑','midori','綠色','🟢'],['しろ','白','shiro','白色','⚪'],['くろ','黒','kuro','黑色','⚫'],['ピンク','','pinku','粉紅色','🩷'],['むらさき','紫','murasaki','紫色','🟣']],
- '🧑 人物':[['わたし','私','watashi','我','🙋'],['あなた','','anata','你','👉'],['ともだち','友達','tomodachi','朋友','🧑‍🤝‍🧑'],['かぞく','家族','kazoku','家人','👨‍👩‍👧'],['せんせい','先生','sensei','老師','🧑‍🏫'],['がくせい','学生','gakusei','學生','🎒'],['こども','子供','kodomo','小朋友','🧒'],['ひと','人','hito','人','🧍']],
- '⏰ 時間':[['いま','今','ima','現在','⏰'],['きょう','今日','kyō','今天','📅'],['あした','明日','ashita','明天','➡️'],['きのう','昨日','kinō','昨天','⬅️'],['あさ','朝','asa','早上','🌅'],['ひる','昼','hiru','中午','🌞'],['よる','夜','yoru','晚上','🌃'],['なんじ','何時','nanji','幾點','🕒']],
- '✨ 形容詞':[['おいしい','美味しい','oishii','好吃','😋'],['かわいい','可愛い','kawaii','可愛','🥰'],['たかい','高い','takai','貴／高','💸'],['やすい','安い','yasui','便宜','🏷️'],['さむい','寒い','samui','冷','🥶'],['あつい','暑い','atsui','熱','🥵'],['すごい','','sugoi','厲害','🤩'],['だいじょうぶ','大丈夫','daijōbu','沒問題','👌'],['きれい','綺麗','kirei','漂亮／乾淨','✨'],['たのしい','楽しい','tanoshii','開心','🎉']]
+ '👋 問候':[1,[['おはようございます','','ohayō gozaimasu','早晨／早安','☀️'],['こんにちは','','konnichiwa','你好','🙋'],['こんばんは','','konbanwa','晚上好','🌙'],['さようなら','','sayōnara','再見','👋'],['おやすみなさい','','oyasuminasai','晚安','😴'],['ありがとう','','arigatō','謝謝','🙏'],['すみません','','sumimasen','不好意思／對不起','🙇'],['はい','','hai','是／好的','👍'],['いいえ','','iie','不是','🙅'],['どうぞ','','dōzo','請（遞東西時）','🤲']]],
+ '🔢 數字':[1,[['いち','一','ichi','1','1'],['に','二','ni','2','2'],['さん','三','san','3','3'],['よん','四','yon','4','4'],['ご','五','go','5','5'],['ろく','六','roku','6','6'],['なな','七','nana','7','7'],['はち','八','hachi','8','8'],['きゅう','九','kyū','9','9'],['じゅう','十','jū','10','10'],['ひゃく','百','hyaku','100','100'],['せん','千','sen','1,000','1000'],['まん','万','man','10,000','1萬'],['えん','円','en','日圓','¥']]],
+ '🍣 食物':[1,[['みず','水','mizu','水','💧'],['おちゃ','お茶','ocha','茶','🍵'],['ごはん','ご飯','gohan','飯','🍚'],['ラーメン','','rāmen','拉麵','🍜'],['すし','寿司','sushi','壽司','🍣'],['たまご','卵','tamago','蛋','🥚'],['とりにく','鶏肉','toriniku','雞肉','🍗'],['パン','','pan','麵包','🍞'],['いちご','苺','ichigo','士多啤梨／草莓','🍓'],['ケーキ','','kēki','蛋糕','🍰'],['コーヒー','','kōhī','咖啡','☕'],['ビール','','bīru','啤酒','🍺']]],
+ '🎨 顏色':[1,[['あか','赤','aka','紅色','🔴'],['あお','青','ao','藍色','🔵'],['きいろ','黄色','kiiro','黃色','🟡'],['みどり','緑','midori','綠色','🟢'],['しろ','白','shiro','白色','⚪'],['くろ','黒','kuro','黑色','⚫'],['ピンク','','pinku','粉紅色','🩷'],['むらさき','紫','murasaki','紫色','🟣']]],
+ '🧑 人物':[1,[['わたし','私','watashi','我','🙋'],['あなた','','anata','你','👉'],['ともだち','友達','tomodachi','朋友','🧑‍🤝‍🧑'],['かぞく','家族','kazoku','家人','👨‍👩‍👧'],['せんせい','先生','sensei','老師','🧑‍🏫'],['がくせい','学生','gakusei','學生','🎒'],['こども','子供','kodomo','小朋友','🧒'],['ひと','人','hito','人','🧍']]],
+ '⏰ 時間':[2,[['いま','今','ima','現在','⏰'],['きょう','今日','kyō','今天','📅'],['あした','明日','ashita','明天','➡️'],['きのう','昨日','kinō','昨天','⬅️'],['あさ','朝','asa','早上','🌅'],['ひる','昼','hiru','中午','🌞'],['よる','夜','yoru','晚上','🌃'],['なんじ','何時','nanji','幾點','🕒']]],
+ '✨ 形容詞':[2,[['おいしい','美味しい','oishii','好吃','😋'],['かわいい','可愛い','kawaii','可愛','🥰'],['たかい','高い','takai','貴／高','💸'],['やすい','安い','yasui','便宜','🏷️'],['さむい','寒い','samui','冷','🥶'],['あつい','暑い','atsui','熱','🥵'],['すごい','','sugoi','厲害','🤩'],['だいじょうぶ','大丈夫','daijōbu','沒問題','👌'],['きれい','綺麗','kirei','漂亮／乾淨','✨'],['たのしい','楽しい','tanoshii','開心','🎉']]],
+ '🏃 動詞':[2,[['たべます','食べます','tabemasu','吃','🍽️'],['のみます','飲みます','nomimasu','喝','🥤'],['いきます','行きます','ikimasu','去','🚶'],['きます','来ます','kimasu','來','🏃'],['みます','見ます','mimasu','看','👀'],['かいます','買います','kaimasu','買','🛒'],['ねます','寝ます','nemasu','睡覺','😴'],['はなします','話します','hanashimasu','說話','🗣️'],['わかります','分かります','wakarimasu','明白','💡'],['あります','','arimasu','有（物件）','📦']]],
+ '🏙️ 地方':[2,[['えき','駅','eki','車站','🚉'],['くうこう','空港','kūkō','機場','✈️'],['ホテル','','hoteru','酒店','🏨'],['トイレ','','toire','洗手間','🚻'],['コンビニ','','konbini','便利店','🏪'],['びょういん','病院','byōin','醫院','🏥'],['みせ','店','mise','商店','🏬'],['おんせん','温泉','onsen','溫泉','♨️'],['じんじゃ','神社','jinja','神社','⛩️'],['おてら','お寺','otera','寺廟','🛕']]],
+ '❄️ 天氣・季節':[3,[['てんき','天気','tenki','天氣','🌤️'],['あめ','雨','ame','雨','🌧️'],['ゆき','雪','yuki','雪','❄️'],['かぜ','風','kaze','風','🌬️'],['はる','春','haru','春天','🌸'],['なつ','夏','natsu','夏天','🌻'],['あき','秋','aki','秋天','🍁'],['ふゆ','冬','fuyu','冬天','⛄']]],
+ '🗓️ 星期':[3,[['げつようび','月曜日','getsuyōbi','星期一','月'],['かようび','火曜日','kayōbi','星期二','火'],['すいようび','水曜日','suiyōbi','星期三','水'],['もくようび','木曜日','mokuyōbi','星期四','木'],['きんようび','金曜日','kin\'yōbi','星期五','金'],['どようび','土曜日','doyōbi','星期六','土'],['にちようび','日曜日','nichiyōbi','星期日','日']]]
 };
 let wcat=Object.keys(WORDS)[0];
-function renderWords(){document.getElementById('wordCats').innerHTML=Object.keys(WORDS).map(c=>`<button aria-pressed="${c===wcat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-  document.getElementById('wordGrid').innerHTML=WORDS[wcat].map(([k,kj,r,z,p])=>`<button class="word" data-say="${esc(k)}"><span class="pic">${esc(p)}</span><span class="jw jp">${esc(k)}</span><span class="kj">${kj?esc(kj):'&nbsp;'}</span><span class="ro">${esc(r)}</span><span class="zh">${esc(z)}</span></button>`).join('')}
+function renderWords(){const cats=Object.keys(WORDS).filter(c=>lvOk(WORDS[c][0]));if(!cats.includes(wcat))wcat=cats[0];
+  document.getElementById('wordCats').innerHTML=cats.map(c=>`<button aria-pressed="${c===wcat}" data-c="${esc(c)}">${esc(c)} ${lv===0?badge(WORDS[c][0]):''}</button>`).join('');
+  document.getElementById('wordGrid').innerHTML=WORDS[wcat][1].map(([k,kj,r,z,p])=>`<button class="word" data-say="${esc(k)}"><span class="pic">${esc(p)}</span><span class="jw jp">${esc(k)}</span><span class="kj">${kj?esc(kj):'&nbsp;'}</span><span class="ro">${esc(r)}</span><span class="zh">${esc(z)}</span></button>`).join('')}
 document.getElementById('wordCats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){wcat=b.dataset.c;renderWords()}});
 document.getElementById('wordGrid').addEventListener('click',e=>{const w=e.target.closest('.word');if(w)w.classList.add('peek')},true);
 const coverBtn=document.getElementById('coverBtn');
 coverBtn.onclick=()=>{const on=coverBtn.getAttribute('aria-pressed')!=='true';coverBtn.setAttribute('aria-pressed',on);document.getElementById('wordGrid').classList.toggle('cover',on);document.querySelectorAll('.word.peek').forEach(w=>w.classList.remove('peek'))};
 
-/* ---------- 句型 ---------- */
+/* ---------- 句型 [程度, 標題, 公式, 說明, 例句] ---------- */
 const LESSONS=[
- ['A は B です','A <span>は</span> B <span>です</span>','「A 是 B」。は 寫作 ha 但讀 <b>wa</b>；です 句尾讀成 des。',[['わたしはがくせいです。','watashi wa gakusei desu','我是學生。'],['これはすしです。','kore wa sushi desu','這是壽司。']]],
- ['疑問句 〜か','… <span>ですか</span>？','句尾加 か 就變成問句，語調向上。回答用 はい（是）／いいえ（不是）。',[['がくせいですか。','gakusei desu ka','你是學生嗎？'],['はい、そうです。','hai, sō desu','是的，沒錯。']]],
- ['これ・それ・あれ','<span>これ</span>／<span>それ</span>／<span>あれ</span>','これ＝我身邊的「這個」；それ＝你身邊的「那個」；あれ＝離我們都遠的「那個」。',[['これはなんですか。','kore wa nan desu ka','這是什麼？'],['あれはふじさんです。','are wa fujisan desu','那是富士山。']]],
- ['N を ください','名詞 <span>を ください</span>','「請給我…」，點餐、購物最好用！を 讀 o。',[['みずをください。','mizu o kudasai','請給我水。'],['これをふたつください。','kore o futatsu kudasai','這個請給我兩個。']]],
- ['N は どこですか','地方 <span>は どこですか</span>','「…在哪裡？」問路必備。',[['えきはどこですか。','eki wa doko desu ka','車站在哪裡？'],['トイレはどこですか。','toire wa doko desu ka','洗手間在哪裡？']]],
- ['動詞 〜ます／〜ません','動詞 <span>ます</span> ／ <span>ません</span>','禮貌形：ます（會做／要做）、ません（不做）、ました（做了）。',[['たべます。','tabemasu','我吃。'],['にくをたべません。','niku o tabemasen','我不吃肉。']]],
- ['〜たいです','動詞 <span>たいです</span>','把 ます 換成 たい，就是「想做…」。',[['すしをたべたいです。','sushi o tabetai desu','我想吃壽司。'],['きょうとにいきたいです。','kyōto ni ikitai desu','我想去京都。']]],
- ['数えかた 數東西','<span>ひとつ</span>・<span>ふたつ</span>・<span>みっつ</span>','點餐時數東西用這組最萬能：ひとつ 1、ふたつ 2、みっつ 3、よっつ 4、いつつ 5。',[['ひとつ、ふたつ、みっつ、よっつ、いつつ','hitotsu, futatsu, mittsu, yottsu, itsutsu','一個、兩個、三個、四個、五個'],['ラーメンをみっつください。','rāmen o mittsu kudasai','請給我三碗拉麵。']]]
+ [1,'A は B です','A <span>は</span> B <span>です</span>','「A 是 B」。は 寫作 ha 但讀 <b>wa</b>；です 句尾讀成 des。',[['わたしはがくせいです。','watashi wa gakusei desu','我是學生。'],['これはすしです。','kore wa sushi desu','這是壽司。']]],
+ [1,'疑問句 〜か','… <span>ですか</span>？','句尾加 か 就變成問句，語調向上。回答用 はい（是）／いいえ（不是）。',[['がくせいですか。','gakusei desu ka','你是學生嗎？'],['はい、そうです。','hai, sō desu','是的，沒錯。']]],
+ [1,'これ・それ・あれ','<span>これ</span>／<span>それ</span>／<span>あれ</span>','これ＝我身邊的「這個」；それ＝你身邊的「那個」；あれ＝離我們都遠的「那個」。',[['これはなんですか。','kore wa nan desu ka','這是什麼？'],['あれはふじさんです。','are wa fujisan desu','那是富士山。']]],
+ [1,'N を ください','名詞 <span>を ください</span>','「請給我…」，點餐、購物最好用！を 讀 o。',[['みずをください。','mizu o kudasai','請給我水。'],['これをふたつください。','kore o futatsu kudasai','這個請給我兩個。']]],
+ [1,'N は どこですか','地方 <span>は どこですか</span>','「…在哪裡？」問路必備。',[['えきはどこですか。','eki wa doko desu ka','車站在哪裡？'],['トイレはどこですか。','toire wa doko desu ka','洗手間在哪裡？']]],
+ [1,'数えかた 數東西','<span>ひとつ</span>・<span>ふたつ</span>・<span>みっつ</span>','點餐時數東西用這組最萬能：ひとつ 1、ふたつ 2、みっつ 3、よっつ 4、いつつ 5。',[['ひとつ、ふたつ、みっつ、よっつ、いつつ','hitotsu, futatsu, mittsu, yottsu, itsutsu','一個、兩個、三個、四個、五個'],['ラーメンをみっつください。','rāmen o mittsu kudasai','請給我三碗拉麵。']]],
+ [2,'動詞 〜ます／〜ません／〜ました','動詞 <span>ます</span>・<span>ません</span>・<span>ました</span>','禮貌形：ます（會做／要做）、ません（不做）、ました（做了）。',[['にくをたべません。','niku o tabemasen','我不吃肉。'],['きのうきょうとにいきました。','kinō kyōto ni ikimashita','昨天去了京都。']]],
+ [2,'〜たいです','動詞 <span>たいです</span>','把 ます 換成 たい，就是「想做…」。',[['すしをたべたいです。','sushi o tabetai desu','我想吃壽司。'],['おんせんにいきたいです。','onsen ni ikitai desu','我想去溫泉。']]],
+ [2,'〜てください','動詞て形 <span>ください</span>','「請做…」。て形是動詞的連接形：たべます→たべて、みます→みて、まちます→まって、かきます→かいて。',[['ちょっとまってください。','chotto matte kudasai','請等一下。'],['ここにかいてください。','koko ni kaite kudasai','請寫在這裡。']]],
+ [2,'〜てもいいですか','動詞て形 <span>もいいですか</span>','「可以…嗎？」徵求許可，拍照、試穿時好用。',[['しゃしんをとってもいいですか。','shashin o totte mo ii desu ka','可以拍照嗎？'],['すわってもいいですか。','suwatte mo ii desu ka','可以坐下嗎？']]],
+ [2,'〜ましょう','動詞 <span>ましょう</span>','把 ます 換成 ましょう，就是「一起…吧！」。',[['いきましょう。','ikimashō','走吧！'],['いっしょにたべましょう。','issho ni tabemashō','一起吃吧。']]],
+ [3,'〜たことがあります','動詞た形 <span>ことがあります</span>','表示「曾經做過…」。た形：たべます→たべた、いきます→いった、みます→みた。',[['にほんにいったことがあります。','nihon ni itta koto ga arimasu','我去過日本。'],['すしをたべたことがありますか。','sushi o tabeta koto ga arimasu ka','你吃過壽司嗎？']]],
+ [3,'〜から（因為）','原因 <span>から</span>、結果','から 放在原因後面，表示「因為…所以…」。',[['さむいですから、コートをきます。','samui desu kara, kōto o kimasu','因為冷，所以穿大衣。'],['たかいですから、かいません。','takai desu kara, kaimasen','因為貴，所以不買。']]],
+ [3,'い形容詞過去 〜かったです','い形容詞 <span>かったです</span>','把 い 換成 かった：おいしい→おいしかった。特別：いい→よかった。',[['おいしかったです。','oishikatta desu','很好吃（吃完後說）。'],['りょこうはたのしかったです。','ryokō wa tanoshikatta desu','旅行很開心。']]],
+ [3,'〜と思います','普通形 <span>と思います</span>','「我覺得…／我想…」，表達自己的意見。名詞後面加 だ。',[['あしたはゆきだとおもいます。','ashita wa yuki da to omoimasu','我想明天會下雪。'],['これはいいとおもいます。','kore wa ii to omoimasu','我覺得這個不錯。']]]
 ];
-const LC=['var(--coral)','var(--sky)','var(--mint)','#ff8a3d','var(--grape)','var(--pink)','var(--sun)','var(--sky)'];
-document.getElementById('lessons').innerHTML=LESSONS.map(([t,f,n,ex],i)=>`<article class="lesson" style="--c:${LC[i]}"><span class="n">第 ${i+1} 課</span><h3 class="jp">${esc(t)}</h3><div class="formula jp">${f}</div><p class="small" style="margin:0">${n}</p><ul class="ex">${ex.map(([s,r,z])=>`<li class="exl"><button class="say mini" data-say="${esc(s)}" aria-label="播放">🔊</button><div><div class="s jp">${esc(s)}</div><div class="r">${esc(r)}</div><div class="z">${esc(z)}</div></div></li>`).join('')}</ul></article>`).join('');
+const LC=['var(--coral)','var(--sky)','var(--mint)','#ff8a3d','var(--grape)','var(--pink)','var(--sun)'];
+function renderLessons(){const list=LESSONS.map((l,i)=>[l,i]).filter(([l])=>lvOk(l[0]));
+  document.getElementById('lessons').innerHTML=list.map(([[L,t,f,n,ex],i])=>`<article class="lesson" style="--c:${LC[i%LC.length]}"><span class="n">第 ${i+1} 課</span> ${badge(L)}<h3 class="jp">${esc(t)}</h3><div class="formula jp">${f}</div><p class="small" style="margin:0">${n}</p><ul class="ex">${ex.map(([s,r,z])=>`<li class="exl"><button class="say mini" data-say="${esc(s)}" aria-label="播放">🔊</button><div><div class="s jp">${esc(s)}</div><div class="r">${esc(r)}</div><div class="z">${esc(z)}</div></div></li>`).join('')}</ul></article>`).join('')}
 
-/* ---------- 旅行 [日文, 讀音(假名), 羅馬字, 中文, 必學] ---------- */
+/* ---------- 常用句子 [組別, 圖示, 類別, 顏色, 句子[日文, 讀音, 羅馬字, 中文, 程度, 必學]] ---------- */
 const TRAVEL=[
- ['🆘','救命基本句','var(--coral)',[['すみません','','sumimasen','不好意思／請問（叫店員也用）',1],['ありがとうございます','','arigatō gozaimasu','非常感謝',1],['これをください','','kore o kudasai','請給我這個',1],['いくらですか','','ikura desu ka','多少錢？',1],['トイレはどこですか','','toire wa doko desu ka','洗手間在哪裡？',1],['日本語がわかりません','にほんごがわかりません','nihongo ga wakarimasen','我不懂日語',0],['英語は話せますか','えいごははなせますか','eigo wa hanasemasu ka','你會說英語嗎？',0],['もう一度お願いします','もういちどおねがいします','mō ichido onegaishimasu','請再說一次',0],['ゆっくりお願いします','','yukkuri onegaishimasu','請說慢一點',0]]],
- ['🛬','機場・入境','var(--sky)',[['観光です','かんこうです','kankō desu','來觀光的（入境被問目的時）',1],['五日間です','いつかかんです','itsukakan desu','逗留五天',0],['ホテルに泊まります','ホテルにとまります','hoteru ni tomarimasu','住在酒店',0],['荷物はどこで受け取りますか','にもつはどこでうけとりますか','nimotsu wa doko de uketorimasu ka','在哪裡取行李？',0],['両替所はどこですか','りょうがえじょはどこですか','ryōgaejo wa doko desu ka','找換店在哪裡？',0]]],
- ['🚃','交通・電車','var(--mint)',[['新宿まで行きたいです','しんじゅくまでいきたいです','shinjuku made ikitai desu','我想去新宿（換地名即可）',1],['ここまでお願いします','','koko made onegaishimasu','請到這裡（給的士司機看地址）',1],['この電車は渋谷に行きますか','このでんしゃはしぶやにいきますか','kono densha wa shibuya ni ikimasu ka','這班電車去澀谷嗎？',0],['何番線ですか','なんばんせんですか','nanbansen desu ka','在第幾號月台？',0],['次の駅は何ですか','つぎのえきはなんですか','tsugi no eki wa nan desu ka','下一站是什麼？',0],['切符はどこで買えますか','きっぷはどこでかえますか','kippu wa doko de kaemasu ka','在哪裡買車票？',0]]],
- ['🏨','酒店','var(--grape)',[['チェックインをお願いします','','chekkuin o onegaishimasu','我想辦理入住',1],['予約しています','よやくしています','yoyaku shite imasu','我有預約',0],['荷物を預かってもらえますか','にもつをあずかってもらえますか','nimotsu o azukatte moraemasu ka','可以寄存行李嗎？',0],['チェックアウトは何時ですか','チェックアウトはなんじですか','chekkuauto wa nanji desu ka','幾點要退房？',0],['Wi-Fiのパスワードは何ですか','ワイファイのパスワードはなんですか','waifai no pasuwādo wa nan desu ka','Wi-Fi 密碼是什麼？',0]]],
- ['🍜','餐廳','#ff8a3d',[['二人です','ふたりです','futari desu','兩位（入店被問人數時）',1],['メニューをください','','menyū o kudasai','請給我菜單',0],['英語のメニューはありますか','えいごのメニューはありますか','eigo no menyū wa arimasu ka','有英文菜單嗎？',0],['おすすめは何ですか','おすすめはなんですか','osusume wa nan desu ka','有什麼推介？',0],['これを一つください','これをひとつください','kore o hitotsu kudasai','這個要一份',1],['お水をください','おみずをください','omizu o kudasai','請給我水',0],['いただきます','','itadakimasu','開動了（食飯前）',0],['ごちそうさまでした','','gochisōsama deshita','多謝款待（食完後）',0],['お会計をお願いします','おかいけいをおねがいします','okaikei o onegaishimasu','麻煩埋單',1],['カードで払えますか','カードではらえますか','kādo de haraemasu ka','可以用信用卡付款嗎？',0]]],
- ['🛍️','購物・便利店','var(--pink)',[['見ているだけです','みているだけです','mite iru dake desu','我只是看看',0],['免税できますか','めんぜいできますか','menzei dekimasu ka','可以免稅嗎？',1],['試着してもいいですか','しちゃくしてもいいですか','shichaku shite mo ii desu ka','可以試穿嗎？',0],['他の色はありますか','ほかのいろはありますか','hoka no iro wa arimasu ka','有其他顏色嗎？',0],['袋はいりません','ふくろはいりません','fukuro wa irimasen','不用膠袋',0],['温めてください','あたためてください','atatamete kudasai','請幫我加熱（便利店飯盒）',0]]],
- ['📸','觀光・溫泉','var(--sky)',[['写真を撮ってもらえますか','しゃしんをとってもらえますか','shashin o totte moraemasu ka','可以幫我拍照嗎？',1],['ここで写真を撮ってもいいですか','ここでしゃしんをとってもいいですか','koko de shashin o totte mo ii desu ka','這裡可以拍照嗎？',0],['入場料はいくらですか','にゅうじょうりょうはいくらですか','nyūjōryō wa ikura desu ka','入場費多少錢？',0],['タオルを借りられますか','タオルをかりられますか','taoru o kariraremasu ka','可以借毛巾嗎？',0]]],
- ['🚑','緊急情況','var(--coral)',[['助けて！','たすけて','tasukete','救命！',1],['気分が悪いです','きぶんがわるいです','kibun ga warui desu','我不舒服',0],['病院はどこですか','びょういんはどこですか','byōin wa doko desu ka','醫院在哪裡？',0],['財布をなくしました','さいふをなくしました','saifu o nakushimashita','我遺失了錢包',0],['道に迷いました','みちにまよいました','michi ni mayoimashita','我迷路了',0],['警察を呼んでください','けいさつをよんでください','keisatsu o yonde kudasai','請幫我報警',0]]],
- ['⛄','冬天・聖誕・新年','var(--mint)',[['寒いですね','さむいですね','samui desu ne','好冷呀',0],['メリークリスマス','','merī kurisumasu','聖誕快樂',0],['よいお年を','よいおとしを','yoi otoshi o','祝你有個好年（12月底道別用）',1],['あけましておめでとうございます','','akemashite omedetō gozaimasu','新年快樂（1月1日起才說）',0],['年末年始は営業していますか','ねんまつねんしはえいぎょうしていますか','nenmatsu nenshi wa eigyō shite imasu ka','年尾年頭有營業嗎？',0],['カイロはありますか','','kairo wa arimasu ka','有暖包嗎？',0]]]
+ ['life','🙋','自我介紹','var(--sun)',[['はじめまして','','hajimemashite','初次見面',1,1],['わたしはチャンです','','watashi wa chan desu','我姓陳（換成你的姓）',1,0],['香港から来ました','ほんこんからきました','honkon kara kimashita','我從香港來（台灣＝たいわん）',1,1],['よろしくお願いします','よろしくおねがいします','yoroshiku onegaishimasu','請多多指教',1,1],['教師です','きょうしです','kyōshi desu','我是老師',2,0],['日本語を勉強しています','にほんごをべんきょうしています','nihongo o benkyō shite imasu','我正在學日語',2,0],['趣味は旅行です','しゅみはりょこうです','shumi wa ryokō desu','我的興趣是旅行',2,0],['日本に来るのは初めてです','にほんにくるのははじめてです','nihon ni kuru no wa hajimete desu','這是我第一次來日本',3,0],['日本語はまだ少ししか話せません','にほんごはまだすこししかはなせません','nihongo wa mada sukoshi shika hanasemasen','我的日語還只會說一點點',3,0]]],
+ ['life','☀️','日常寒暄','var(--coral)',[['おはようございます','','ohayō gozaimasu','早晨／早安',1,1],['お元気ですか','おげんきですか','ogenki desu ka','你好嗎？',1,0],['元気です','げんきです','genki desu','我很好',1,0],['また明日','またあした','mata ashita','明天見',1,0],['いってきます','','ittekimasu','我出門了',2,0],['ただいま','','tadaima','我回來了',2,0],['お疲れ様です','おつかれさまです','otsukaresama desu','辛苦了',2,0],['お久しぶりです','おひさしぶりです','ohisashiburi desu','好久不見',2,0],['お世話になりました','おせわになりました','osewa ni narimashita','承蒙關照（離開時道謝）',3,0]]],
+ ['life','💭','回應・感受','var(--grape)',[['わかりました','','wakarimashita','明白了',1,1],['大丈夫です','だいじょうぶです','daijōbu desu','沒問題／不用了',1,1],['そうですね','','sō desu ne','對呀／是呢',1,0],['本当ですか','ほんとうですか','hontō desu ka','真的嗎？',1,0],['ちょっと待ってください','ちょっとまってください','chotto matte kudasai','請等一下',2,0],['うれしいです','','ureshii desu','很高興',2,0],['なるほど','','naruhodo','原來如此',2,0],['残念です','ざんねんです','zannen desu','真可惜',2,0],['楽しかったです','たのしかったです','tanoshikatta desu','玩得很開心',2,0],['気にしないでください','きにしないでください','ki ni shinaide kudasai','請不要介意',3,0],['申し訳ありません','もうしわけありません','mōshiwake arimasen','非常抱歉（正式）',3,0]]],
+ ['life','🕒','時間・天氣','var(--sky)',[['今何時ですか','いまなんじですか','ima nanji desu ka','現在幾點？',1,0],['今日は何曜日ですか','きょうはなんようびですか','kyō wa nan\'yōbi desu ka','今天星期幾？',2,0],['今日はいい天気ですね','きょうはいいてんきですね','kyō wa ii tenki desu ne','今天天氣真好',2,0],['何時に開きますか','なんじにあきますか','nanji ni akimasu ka','幾點開門？',2,0],['何時までですか','なんじまでですか','nanji made desu ka','營業到幾點？',2,0],['明日は雪が降りますか','あしたはゆきがふりますか','ashita wa yuki ga furimasu ka','明天會下雪嗎？',3,0]]],
+ ['life','🤝','請求・邀約','var(--mint)',[['これは何ですか','これはなんですか','kore wa nan desu ka','這是什麼？',1,0],['書いてください','かいてください','kaite kudasai','請寫下來',2,0],['手伝ってもらえますか','てつだってもらえますか','tetsudatte moraemasu ka','可以幫我一下嗎？',2,0],['一緒に行きましょう','いっしょにいきましょう','issho ni ikimashō','一起去吧',2,0],['おすすめの場所はありますか','おすすめのばしょはありますか','osusume no basho wa arimasu ka','有推薦的地方嗎？',3,0],['もう少し安くなりませんか','もうすこしやすくなりませんか','mō sukoshi yasuku narimasen ka','可以便宜一點嗎？',3,0]]],
+ ['trip','🆘','救命基本句','var(--coral)',[['すみません','','sumimasen','不好意思／請問（叫店員也用）',1,1],['ありがとうございます','','arigatō gozaimasu','非常感謝',1,1],['これをください','','kore o kudasai','請給我這個',1,1],['いくらですか','','ikura desu ka','多少錢？',1,1],['トイレはどこですか','','toire wa doko desu ka','洗手間在哪裡？',1,1],['日本語がわかりません','にほんごがわかりません','nihongo ga wakarimasen','我不懂日語',1,0],['英語は話せますか','えいごははなせますか','eigo wa hanasemasu ka','你會說英語嗎？',2,0],['もう一度お願いします','もういちどおねがいします','mō ichido onegaishimasu','請再說一次',2,0],['ゆっくりお願いします','','yukkuri onegaishimasu','請說慢一點',2,0]]],
+ ['trip','🛬','機場・入境','var(--sky)',[['観光です','かんこうです','kankō desu','來觀光的（入境被問目的時）',1,1],['五日間です','いつかかんです','itsukakan desu','逗留五天',1,0],['ホテルに泊まります','ホテルにとまります','hoteru ni tomarimasu','住在酒店',2,0],['両替所はどこですか','りょうがえじょはどこですか','ryōgaejo wa doko desu ka','找換店在哪裡？',2,0],['荷物はどこで受け取りますか','にもつはどこでうけとりますか','nimotsu wa doko de uketorimasu ka','在哪裡取行李？',3,0]]],
+ ['trip','🚃','交通・電車','var(--mint)',[['新宿まで行きたいです','しんじゅくまでいきたいです','shinjuku made ikitai desu','我想去新宿（換地名即可）',1,1],['ここまでお願いします','','koko made onegaishimasu','請到這裡（給的士司機看地址）',1,1],['何番線ですか','なんばんせんですか','nanbansen desu ka','在第幾號月台？',2,0],['次の駅は何ですか','つぎのえきはなんですか','tsugi no eki wa nan desu ka','下一站是什麼？',2,0],['切符はどこで買えますか','きっぷはどこでかえますか','kippu wa doko de kaemasu ka','在哪裡買車票？',2,0],['この電車は渋谷に行きますか','このでんしゃはしぶやにいきますか','kono densha wa shibuya ni ikimasu ka','這班電車去澀谷嗎？',3,0]]],
+ ['trip','🗺️','問路','#20b77f',[['駅はどこですか','えきはどこですか','eki wa doko desu ka','車站在哪裡？',1,1],['ここはどこですか','','koko wa doko desu ka','這裡是哪裡？',1,0],['まっすぐですか','','massugu desu ka','是直走嗎？',2,0],['右ですか、左ですか','みぎですか、ひだりですか','migi desu ka, hidari desu ka','右邊還是左邊？',2,0],['歩いて何分ぐらいですか','あるいてなんぷんぐらいですか','aruite nanpun gurai desu ka','走路大約要幾分鐘？',3,0],['地図で教えてもらえますか','ちずでおしえてもらえますか','chizu de oshiete moraemasu ka','可以在地圖上指給我看嗎？',3,0]]],
+ ['trip','🏨','酒店','var(--grape)',[['チェックインをお願いします','','chekkuin o onegaishimasu','我想辦理入住',1,1],['予約しています','よやくしています','yoyaku shite imasu','我有預約',2,0],['チェックアウトは何時ですか','チェックアウトはなんじですか','chekkuauto wa nanji desu ka','幾點要退房？',2,0],['Wi-Fiのパスワードは何ですか','ワイファイのパスワードはなんですか','waifai no pasuwādo wa nan desu ka','Wi-Fi 密碼是什麼？',2,0],['荷物を預かってもらえますか','にもつをあずかってもらえますか','nimotsu o azukatte moraemasu ka','可以寄存行李嗎？',3,0]]],
+ ['trip','🍜','餐廳','#ff8a3d',[['二人です','ふたりです','futari desu','兩位（入店被問人數時）',1,1],['これを一つください','これをひとつください','kore o hitotsu kudasai','這個要一份',1,1],['お会計をお願いします','おかいけいをおねがいします','okaikei o onegaishimasu','麻煩埋單',1,1],['メニューをください','','menyū o kudasai','請給我菜單',1,0],['お水をください','おみずをください','omizu o kudasai','請給我水',1,0],['いただきます','','itadakimasu','開動了（食飯前）',1,0],['ごちそうさまでした','','gochisōsama deshita','多謝款待（食完後）',1,0],['おすすめは何ですか','おすすめはなんですか','osusume wa nan desu ka','有什麼推介？',2,0],['英語のメニューはありますか','えいごのメニューはありますか','eigo no menyū wa arimasu ka','有英文菜單嗎？',2,0],['カードで払えますか','カードではらえますか','kādo de haraemasu ka','可以用信用卡付款嗎？',2,0]]],
+ ['trip','🛍️','購物・便利店','var(--pink)',[['免税できますか','めんぜいできますか','menzei dekimasu ka','可以免稅嗎？',1,1],['見ているだけです','みているだけです','mite iru dake desu','我只是看看',2,0],['袋はいりません','ふくろはいりません','fukuro wa irimasen','不用膠袋',2,0],['温めてください','あたためてください','atatamete kudasai','請幫我加熱（便利店飯盒）',2,0],['他の色はありますか','ほかのいろはありますか','hoka no iro wa arimasu ka','有其他顏色嗎？',2,0],['試着してもいいですか','しちゃくしてもいいですか','shichaku shite mo ii desu ka','可以試穿嗎？',3,0]]],
+ ['trip','📸','觀光・溫泉','var(--sky)',[['写真を撮ってもらえますか','しゃしんをとってもらえますか','shashin o totte moraemasu ka','可以幫我拍照嗎？',1,1],['入場料はいくらですか','にゅうじょうりょうはいくらですか','nyūjōryō wa ikura desu ka','入場費多少錢？',2,0],['タオルを借りられますか','タオルをかりられますか','taoru o kariraremasu ka','可以借毛巾嗎？',3,0],['ここで写真を撮ってもいいですか','ここでしゃしんをとってもいいですか','koko de shashin o totte mo ii desu ka','這裡可以拍照嗎？',3,0]]],
+ ['trip','🚑','緊急情況','var(--coral)',[['助けて！','たすけて','tasukete','救命！',1,1],['気分が悪いです','きぶんがわるいです','kibun ga warui desu','我不舒服',1,0],['病院はどこですか','びょういんはどこですか','byōin wa doko desu ka','醫院在哪裡？',1,0],['財布をなくしました','さいふをなくしました','saifu o nakushimashita','我遺失了錢包',2,0],['道に迷いました','みちにまよいました','michi ni mayoimashita','我迷路了',2,0],['警察を呼んでください','けいさつをよんでください','keisatsu o yonde kudasai','請幫我報警',2,0]]],
+ ['trip','⛄','冬天・聖誕・新年','var(--mint)',[['寒いですね','さむいですね','samui desu ne','好冷呀',1,0],['メリークリスマス','','merī kurisumasu','聖誕快樂',1,0],['よいお年を','よいおとしを','yoi otoshi o','祝你有個好年（12月底道別用）',1,1],['あけましておめでとうございます','','akemashite omedetō gozaimasu','新年快樂（1月1日起才說）',2,0],['カイロはありますか','','kairo wa arimasu ka','有暖包嗎？',2,0],['年末年始は営業していますか','ねんまつねんしはえいぎょうしていますか','nenmatsu nenshi wa eigyō shite imasu ka','年尾年頭有營業嗎？',3,0]]]
 ];
-let tq='',tMust=false,tFav=false;
-document.getElementById('tjump').innerHTML=TRAVEL.map(([i,t],n)=>`<button data-j="${n}">${i} ${esc(t)}</button>`).join('');
-document.getElementById('tjump').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const s=document.getElementById('ts'+b.dataset.j);if(s)s.scrollIntoView({behavior:'smooth'})}});
-function renderTravel(){const q=tq.trim().toLowerCase();let h='',count=0;
-  TRAVEL.forEach(([icon,title,c,list],n)=>{const items=list.filter(p=>{const id=p[0];if(tMust&&!p[4])return false;if(tFav&&!favs.has(id))return false;if(!q)return true;return (p.slice(0,4).join(' ')+' '+title).toLowerCase().includes(q)});
-    if(!items.length)return;count+=items.length;
-    h+=`<section class="tsec" id="ts${n}" style="--c:${c}"><h3><i>${icon}</i>${esc(title)}</h3><div class="plist">${items.map(([s,rd,ro,z,m])=>`<div class="ph"><button class="say" data-say="${esc(rd||s)}" aria-label="播放">🔊</button><div><div class="s jp">${esc(s)}${m?'<span class="must">必學</span>':''}</div><div class="r jp">${rd?esc(rd)+'<br>':''}${esc(ro)}</div><div class="z">${esc(z)}</div></div><button class="fav" data-fav="${esc(s)}" aria-pressed="${favs.has(s)}" aria-label="收藏">${favs.has(s)?'★':'☆'}</button></div>`).join('')}</div></section>`});
-  document.getElementById('tlist').innerHTML=count?h:`<div class="tip">${tFav?'還未收藏任何句子，按句子右邊的 ☆ 加入收藏吧！':'找不到相關句子，試試其他關鍵字。'}</div>`}
+let tq='',tMust=false,tFav=false,tGroup='all';
+const tjump=document.getElementById('tjump');
+tjump.addEventListener('click',e=>{const b=e.target.closest('button');if(b){const s=document.getElementById('ts'+b.dataset.j);if(s)s.scrollIntoView({behavior:'smooth'})}});
+document.getElementById('tgroup').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;tGroup=b.dataset.g;document.querySelectorAll('#tgroup button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderTravel()});
+function renderTravel(){const q=tq.trim().toLowerCase();let h='',count=0,jumps='',lastG='';
+  TRAVEL.forEach(([g,icon,title,c,list],n)=>{if(tGroup!=='all'&&g!==tGroup)return;
+    const items=list.filter(p=>{if(!lvOk(p[4]))return false;if(tMust&&!p[5])return false;if(tFav&&!favs.has(p[0]))return false;if(!q)return true;return (p.slice(0,4).join(' ')+' '+title).toLowerCase().includes(q)});
+    if(!items.length)return;count+=items.length;jumps+=`<button data-j="${n}">${icon} ${esc(title)}</button>`;
+    if(tGroup==='all'&&g!==lastG){h+=`<h2 style="margin:30px 0 0;font-size:26px">${g==='life'?'🏠 日常生活':'✈️ 旅行'}</h2>`;lastG=g}
+    h+=`<section class="tsec" id="ts${n}" style="--c:${c}"><h3><i>${icon}</i>${esc(title)}</h3><div class="plist">${items.map(([s,rd,ro,z,L,m])=>`<div class="ph"><button class="say" data-say="${esc(rd||s)}" aria-label="播放">🔊</button><div><div class="s jp">${esc(s)}${m?'<span class="must">必學</span>':''}</div><div class="r jp">${rd?esc(rd)+'<br>':''}${esc(ro)}</div><div class="z">${esc(z)} ${badge(L)}</div></div><button class="fav" data-fav="${esc(s)}" aria-pressed="${favs.has(s)}" aria-label="收藏">${favs.has(s)?'★':'☆'}</button></div>`).join('')}</div></section>`});
+  tjump.innerHTML=jumps;
+  document.getElementById('tlist').innerHTML=count?h:`<div class="tip">${tFav?'這個程度還未收藏任何句子，按句子右邊的 ☆ 加入收藏吧！':'找不到相關句子，試試其他關鍵字或程度。'}</div>`}
 document.getElementById('tsearch').addEventListener('input',e=>{tq=e.target.value;renderTravel()});
 document.getElementById('mustBtn').onclick=e=>{tMust=!tMust;e.currentTarget.setAttribute('aria-pressed',tMust);renderTravel()};
 document.getElementById('favBtn').onclick=e=>{tFav=!tFav;e.currentTarget.setAttribute('aria-pressed',tFav);renderTravel()};
@@ -399,29 +446,30 @@ function renderStats(){const hs=hiraSet.filter(k=>seen.has(k)).length,ks=kataSet
   document.getElementById('stats').innerHTML=`
   <div class="stat" style="--c:var(--coral)"><h3>平假名 已聽過</h3><div class="num">${hs}<span class="small muted"> / 46</span></div><div class="meter"><i style="width:${hs/46*100}%"></i></div></div>
   <div class="stat" style="--c:var(--grape)"><h3>片假名 已聽過</h3><div class="num">${ks}<span class="small muted"> / 46</span></div><div class="meter"><i style="width:${ks/46*100}%"></i></div></div>
-  <div class="stat" style="--c:var(--mint)"><h3>收藏的旅行句子</h3><div class="num">${favs.size}</div><span class="small muted">在「旅行用語」按 ☆ 收藏</span></div>
+  <div class="stat" style="--c:var(--mint)"><h3>收藏的句子</h3><div class="num">${favs.size}</div><span class="small muted">在「常用句子」按 ☆ 收藏</span></div>
   <div class="stat" style="--c:var(--sun)"><h3>✈️ 出發倒數</h3><div class="trip"><label for="tripD" class="small">出發日：</label><input type="date" id="tripD" value="${esc(trip)}"></div><div style="margin-top:6px">${days||'<span class="small muted">填上出發日開始倒數</span>'}</div></div>`;
   document.getElementById('tripD').onchange=e=>{store.set('trip',e.target.value);renderStats()}}
-const PATH=[['第 1 天','あ〜な行','平假名前半，聽+跟讀','hira','var(--coral)'],['第 2 天','は〜ん行','平假名後半＋濁音','hira','var(--pink)'],['第 3 天','片假名','對照平假名學習','kata','var(--grape)'],['第 4 天','問候＋數字','最常用的詞彙','words','var(--mint)'],['第 5 天','句型 1–4','です、か、ください','grammar','var(--sky)'],['第 6 天','旅行必學句','先背「必學」標籤','travel','#ff8a3d'],['第 7 天','小測驗','全部挑戰一次','quiz','var(--sun)']];
+const PATH=[['第 1 天','あ〜な行','平假名前半，聽+跟讀','hira','var(--coral)'],['第 2 天','は〜ん行','平假名後半＋濁音','hira','var(--pink)'],['第 3 天','片假名','對照平假名學習','kata','var(--grape)'],['第 4 天','入門詞彙','問候、數字、食物','words','var(--mint)'],['第 5 天','入門句型','です、か、ください','grammar','var(--sky)'],['第 6 天','常用句子','先背「必學」標籤','travel','#ff8a3d'],['第 7 天','小測驗','全部挑戰一次','quiz','var(--sun)']];
 document.getElementById('path').innerHTML=PATH.map(([d,t,s,g,c])=>`<button class="step" data-go="${g}" style="--c:${c}"><b>${d}</b><strong>${t}</strong><span>${s}</span></button>`).join('');
 
 /* ---------- 測驗 ---------- */
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const allWords=Object.values(WORDS).flat().filter(w=>!/^\d|¥|萬/.test(w[4]));
-const allPhr=TRAVEL.flatMap(t=>t[3]);
+const noNum=w=>!/^\d|¥|萬/.test(w[4]);
+const wordPool=()=>{const p=Object.values(WORDS).filter(([L])=>lvOk(L)).flatMap(x=>x[1]).filter(noNum);return p.length>=4?p:Object.values(WORDS).flatMap(x=>x[1]).filter(noNum)};
+const phrPool=()=>{const p=TRAVEL.flatMap(t=>t[4]).filter(x=>lvOk(x[4]));return p.length>=4?p:TRAVEL.flatMap(t=>t[4])};
 const basicH=HIRA.filter(Boolean).filter(x=>x[0]!=='を'),basicK=KATA.filter(Boolean).filter(x=>x[0]!=='ヲ');
 const MODES={
  h2r:{t:'平假名 → 讀音',d:'看平假名，選羅馬字',c:'var(--coral)',make(){return pick(basicH,x=>x[0],x=>x[1],x=>x[0])}},
  k2r:{t:'片假名 → 讀音',d:'看片假名，選羅馬字',c:'var(--grape)',make(){return pick(basicK,x=>x[0],x=>x[1],x=>x[0])}},
  listen:{t:'聽音選假名',d:'聽發音，選出正確的平假名',c:'var(--sky)',make(){return pick(basicH,()=>'🔊',x=>x[0],x=>x[0],true)}},
- word:{t:'詞彙意思',d:'看日語詞，選中文意思',c:'var(--mint)',make(){return pick(allWords,x=>x[0],x=>x[3],x=>x[0])}},
- travel:{t:'旅行用語',d:'看中文，選正確日語句子',c:'#ff8a3d',make(){return pick(allPhr,x=>x[3],x=>x[0],x=>x[1]||x[0],false,true)}}
+ word:{t:'詞彙意思',d:'看日語詞，選中文意思',c:'var(--mint)',make(){return pick(wordPool(),x=>x[0],x=>x[3],x=>x[0])}},
+ travel:{t:'常用句子',d:'看中文，選正確日語句子',c:'#ff8a3d',make(){return pick(phrPool(),x=>x[3],x=>x[0],x=>x[1]||x[0],false,true)}}
 };
 function pick(pool,prompt,ans,sayTxt,listen,long){const qs=shuffle(pool).slice(0,10);
   return qs.map(q=>{const right=ans(q);const wrong=shuffle(pool.filter(x=>ans(x)!==right)).slice(0,3).map(ans);
     return {p:prompt(q),a:right,opts:shuffle([right,...wrong]),say:sayTxt(q),listen:!!listen,long:!!long,hint:listen?'按大喇叭再聽一次':''}})}
 const box=document.getElementById('quizBox');
-function quizMenu(){box.innerHTML=`<div class="qmodes">${Object.entries(MODES).map(([k,m])=>`<button class="qm" data-mode="${k}" style="--c:${m.c}"><b>${m.t}</b><span>${m.d}</span><span class="best">${best[k]!=null?'最高分：'+best[k]+' / 10':'未挑戰'}</span></button>`).join('')}</div>`}
+function quizMenu(){box.innerHTML=`<p class="small muted" style="margin:0 0 10px">「詞彙意思」和「常用句子」會按頂部所選程度出題，現在：${LV[lv][0]}</p><div class="qmodes">${Object.entries(MODES).map(([k,m])=>`<button class="qm" data-mode="${k}" style="--c:${m.c}"><b>${m.t}</b><span>${m.d}</span><span class="best">${best[k]!=null?'最高分：'+best[k]+' / 10':'未挑戰'}</span></button>`).join('')}</div>`}
 let Q=null;
 box.addEventListener('click',e=>{const m=e.target.closest('[data-mode]');if(m){startQuiz(m.dataset.mode);return}
   const o=e.target.closest('.opt');if(o&&Q&&!Q.locked)answer(o);
@@ -445,7 +493,7 @@ function endQuiz(){const s=Q.score,m=MODES[Q.mode];if(best[Q.mode]==null||s>best
   box.innerHTML=`<div class="qcard" style="--c:${m.c}"><div class="result">${face}</div><h2>${s} / 10</h2><p style="font-size:18px;font-weight:700">${msg}</p><div class="dots">${Q.res.map(r=>`<i class="${r?'g':'r'}"></i>`).join('')}</div><div class="cta" style="justify-content:center"><button class="btn" id="qagain">再玩一次</button><button class="btn alt" id="qback">選其他模式</button></div></div>`}
 
 /* ---------- 啟動 ---------- */
-kanaPage('hira');kanaPage('kata');renderWords();renderTravel();
+renderLv();kanaPage('hira');kanaPage('kata');renderWords();renderLessons();renderTravel();
 show(location.hash.slice(1)||'home');
 }
 </script>
